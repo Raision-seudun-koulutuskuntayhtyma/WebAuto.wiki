@@ -3,4 +3,5 @@
 Sovellus mahdollistaa autojen seurannan älypuhelimella tai tietokoneen avulla. Sovellus toteutetaan **Node.js**-palvelimella. Se käyttää sivujen dynaamisen sisällön tuottamiseen **Express** ja **Express-Handlebars** kirjastoja. Sovellus hakee tiedot **PostgreSQL**-tietokannasta. Tietokantaa ylläpidetään Python-pohjaisella työpöytäsovelluksella. Työpöytäsovellus löytyy seuraavista repositorioista:
 
 Opettajille tarkoitettu hallintasovellus: https://github.com/TiViOpetus/Autolainaus_hallinta
+
 Muille käyttäjille tarkoitettu lainaus- ja palautussovellus: https://github.com/TiViOpetus/Autolainaus_Asiakas
