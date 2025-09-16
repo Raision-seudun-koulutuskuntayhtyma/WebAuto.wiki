@@ -22,3 +22,15 @@ postgres-tools | Tietokantaan liittyvät operaatiot
 Projektia varten on luotu seuraava hakemistorakenne:
 
 ![Kansiorakenne](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/main/docs/pictures/Kansiorakenne.png)
+
+## Juurihakemisto
+Projektin juurihakemistossa on pääohjelma `app.js` sekä itse tehdyt kirjastot sekä ulkoisten kirjatojen lataamiseen tarvittavat tiedostot. Tiedostojen nimet ja käyttötarkoitukset ilmenevät seuraavasta taulukosta.
+
+| Tiedosto | Käyttötarkoitus |
+|---|---|
+`app.js` | Varsinainen Express-sovellus, projektin pääohjelma
+`postges-tools.js` | Moduuli tietokantaoperaatioiden suorittamiseen
+`settings.json` | Sovelluksen asetukset
+`package.json` | Sovelluksen tiedot ja riippuvuudet
+`package-lock.json | Tarkennetut riippuvuudet
+`.gitignore` | Estää node.js:n roskatiedostojen päivitykset etärepositorioon
