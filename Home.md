@@ -13,3 +13,16 @@ Muille käyttäjille tarkoitettu lainaus- ja palautussovellus: https://github.co
 [Esimerkki asynkronisesta datan lukemisesta tietokannasta ](https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/getPGData.js)
 
 [Esimerkki asynkronisesta datan kirjoittamisesta tietokantaan](https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/microservice.js)
+
+[Esimerkki taulukon tuottaisesta handlebars-sivulle](https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/views/hourly.handlebars)
+
+# Kirjastojen viralliset sivut
+
+[Node.js](https://nodejs.org/en)
+
+[Express](https://expressjs.com/)
+
+[Handlebars](https://handlebarsjs.com/)
+
+[node-postgres](https://node-postgres.com/apis/pool)
+
