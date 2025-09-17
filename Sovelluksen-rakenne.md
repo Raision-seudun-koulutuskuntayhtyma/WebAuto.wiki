@@ -56,7 +56,7 @@ Hakemistossa sijaitsevat **handlebars**-sivupohjat kullekin sivuston sivulle. Si
 ```
 `{{{body}}}` on paikkamerkki varsinaisille handlebars-sivuille. Niissä on vain html body-elementtiin kuuluvia osia. 
 
-> :bulb: Jos haluat kirjoittaa Handlebars-tiedostoon kommentteja ne tehdään seuraavasti: `{{!-- This is a comment --}}`.
+> :bulb: Jos haluat kirjoittaa Handlebars-tiedostoon kommentteja, ne tehdään seuraavasti: `{{!-- This is a comment --}}`.
 
 ## docs
 Hakemisto on tarkoitettu sovelluksen dokumenttien säilyttämiseen. Wiki-sivujen kuvat löytyvät alihakemistosta `pictures`.
