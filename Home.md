@@ -16,6 +16,7 @@ Muille käyttäjille tarkoitettu lainaus- ja palautussovellus: https://github.co
 
 [Esimerkki taulukon tuottaisesta handlebars-sivulle](https://github.com/TiViOpetus/NodeHarjoituksia/blob/main/views/hourly.handlebars)
 
+[Tietokanna käsitemalli](https://github.com/TiViOpetus/Autolainaus_hallinta/wiki/Yll%C3%A4pit%C3%A4jille#taulujen-luominen)
 # Kirjastojen viralliset sivut
 
 [Node.js](https://nodejs.org/en)
