@@ -21,5 +21,6 @@ ajossa | näkymä | select, reference (rx)
 vapaana | näkymä | select, reference (rx)
 ajopaivakirja | näkymä | select, reference (rx)
 autoittain | näkymä | select, reference (rx)
+autosivu | näkymä | select, reference (rx)
 
 Muihin tietokantobjekteihin `websovellus`-roolilla ei ole oikeuksia.
