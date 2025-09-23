@@ -11,3 +11,15 @@ const pool = new Pool({
     database: 'autolainaus'
 });
 ```
+
+Käyttäjällä `websovellus` on seuraavat oikeudet tietokantaobjekteihin:
+
+| Objekti | Tyyppi | Oikeudet |
+|---|---|---|
+kaikki tietokannat | tietokanta | login
+ajossa | näkymä | select, reference (rx)
+vapaana | näkymä | select, reference (rx)
+ajopaivakirja | näkymä | select, reference (rx)
+autoittain | näkymä | select, reference (rx)
+
+Muihin tietokantobjekteihin `websovellus`-roolilla ei ole oikeuksia.
