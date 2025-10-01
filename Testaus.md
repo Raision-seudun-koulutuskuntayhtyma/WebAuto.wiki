@@ -51,7 +51,7 @@ describe('a string to describe the module to be tested', () => {
 
     });
 })
-
+```
 
 ## Synkronisen koodin testaaminen
 Silloin kun testataan funktioita tai metodeja, joissa ei ole käytetty callback-funktioita, promise- tai async-await-rakenteita, testin kirjaittaminen on suoraviivaista:
