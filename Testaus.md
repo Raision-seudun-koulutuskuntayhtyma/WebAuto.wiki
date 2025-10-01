@@ -80,3 +80,5 @@ Seuraavassa esimerkissä testataan asynkronista funtiota:
 # Tulosten vertaaminen
 Funktioita ja olioiden ominaisuuksia testattaessa voidaan käyttää erilaisia vertailuja (matchers). Usein halutaan, tutkia palauttaako funktio jonkin tietyn arvon. Silloin käytetään `toBe`-vertailua. Se ei kuitenkaan yleensä toimi objektien vertailussa, koska verrattava olio ja testin tulos sijaitsevat eri muistipaikoissa. Olioiden vertailussa voi käyttää `toEqual`-vertailua. Esim. tietokantakyselyt palauttavat olioita. jolloin vertailu voisi olla esim. seuraava:
 `expect(resultset.rows).toEqual(correctResultset);`. 
+
+[Esimerkkejä vertailuista](https://jestjs.io/docs/using-matchers)
