@@ -53,3 +53,27 @@ describe('a string to describe the module to be tested', () => {
 })
 
 
+## Synkronisen koodin testaaminen
+Silloin kun testataan funktioita tai metodeja, joissa ei ole käytetty callback-funktioita, promise- tai async-await-rakenteita, testin kirjaittaminen on suoraviivaista:
+
+```javascript
+// A test code for  function named someFunction from module importedModule
+    test('testing someFunction', () => {
+          
+        // Call the function and check if returned results are correct
+        importedModule.someFunction(parameters).toBe(expectedValue);
+        });
+```
+## Asynkronisen koodin testaaminen
+Seuraavassa esimerkissä testataan asynkronista funtiota:
+
+```javascript
+ // A test code for async function named someFunction from module importedModule
+    test('testing someFunction', () => {
+          
+        // Call the function and wait for the results
+        importedModule.someFunction(parameters).then((returnValue) => {
+            expect(returnValue).toBe(expectedValue);
+        });
+   })
+```
