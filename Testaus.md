@@ -13,3 +13,19 @@ Visual Studio Codea varten on useita eri laajennuksia, jotka mahdollistavat auto
 Testien tila näkyy myös ikkunan alareunan tilarivillä.
 
 ![Jest-laajennuksen statustiedot](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/JestTestResults.png)
+
+# Testien kirjoittaminen
+Testit kirjoitetaan testitiedostoihin. Perinteisesti Jest-kirjastossa on tehty onma testi kulloekin testattavalle luokalle tai funktiolle. Nykyisin kirjasto mahdollistaa useamman testin tallentamisen samaan testitiedostoon. Jotta testaussovellukset löytävät testit, ne on nimettävä oikealla tavalla: `moduuli.test.js`. `moduuli` korvataan testattavan moduulin nimellä.
+
+Testausta varten moduulin luokat ja funktiot on julkaistava. Tämä tehdään moduulin lopussa olevalla komennolla `module.exports`. Joskus joudutaan testausta varten julkaisemaan kirjastosta komponentteja, joit ei tarvitse normaalisti moduulia (kirjastoa) käytettäessä julkaista. Esim. testattaessa moduulin `postgres-tools.js` toimintoja on julkaistava `pool`-olio, jotta Jest osaa suoritettua testit oikein.
+
+```javascript
+// TODO: Export all functions and the pool itself. Jest needs the pool to run tests
+module.exports = {pool, insertQuery, selectQuery, getFreeVehicles, getVehiclesInUse, getVehicleDetails, getVehicleDetails2, getDiary, runQueryWithValues, getLocationByReg, getVehicleData};
+```
+Testitiedostossa tuodaan testattava moduuli `require`-komennolla: 
+```javascript
+// Custom module to make queries from PostgreSQL databases
+const pgTools = require('./postgres-tools')
+```
+> :warning: vaikka testattava moduuli on samassa hakemistossta testaustiedoston kanssa sen polku pitää määritellä. Tästä syystä projektin juuressa olevien moduulien eteen pitää muistaa lisätä `./` Huomaa Unix-tyyppinen hakemistoerotin.
