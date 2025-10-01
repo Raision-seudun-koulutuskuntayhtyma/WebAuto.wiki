@@ -10,6 +10,6 @@ Visual Studio Codea varten on useita eri laajennuksia, jotka mahdollistavat auto
 
 ![Jest-laajennus](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/JestTestausVSCode.png).
 
-Testien tila näkyy ikkunan alareunan tilarivillä.
+Testien tila näkyy myös ikkunan alareunan tilarivillä.
 
 ![Jest-laajennuksen statustiedot](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/JestTestResults.png)
