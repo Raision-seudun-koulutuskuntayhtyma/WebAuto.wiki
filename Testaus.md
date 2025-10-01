@@ -61,7 +61,7 @@ Silloin kun testataan funktioita tai metodeja, joissa ei ole käytetty callback-
     test('testing someFunction', () => {
           
         // Call the function and check if returned results are correct
-        importedModule.someFunction(parameters).toBe(expectedValue);
+        expect(importedModule.someFunction(parameters)).toBe(expectedValue);
         });
 ```
 ## Asynkronisen koodin testaaminen
@@ -77,3 +77,6 @@ Seuraavassa esimerkissä testataan asynkronista funtiota:
         });
    })
 ```
+# Tulosten vertaaminen
+Funktioita ja olioiden ominaisuuksia testattaessa voidaan käyttää erilaisia vertailuja (matchers). Usein halutaan, tutkia palauttaako funktio jonkin tietyn arvon. Silloin käytetään `toBe`-vertailua. Se ei kuitenkaan yleensä toimi objektien vertailussa, koska verrattava olio ja testin tulos sijaitsevat eri muistipaikoissa. Olioiden vertailussa voi käyttää `toEqual`-vertailua. Esim. tietokantakyselyt palauttavat olioita. jolloin vertailu voisi olla esim. seuraava:
+`expect(resultset.rows).toEqual(correctResultset);`. 
