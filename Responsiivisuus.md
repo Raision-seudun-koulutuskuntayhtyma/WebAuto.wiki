@@ -49,7 +49,7 @@ Kaikissa esimerekissä on käytetty samaa `.handlebars.tiedostoa, jonka sisält�
 ```
 Autojen tietoja on tarkoituksella enemmän, kuin autoja on todellisuudessa. Tällä pyritään selvittämään, miten autokortit rivittyvät eri näyttötarkkuuksilla.
 
-<img width="1535" height="1071" alt="image" src="https://github.com/user-attachments/assets/a03a4f7a-34a7-46d7-97b9-49dcc6c40ac4" />
+![Rivittyminen](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/MontaAutoa.png)
 
 
 # Float
