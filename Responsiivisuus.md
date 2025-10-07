@@ -51,6 +51,10 @@ Autojen tietoja on tarkoituksella enemmän, kuin autoja on todellisuudessa. Täl
 
 ![Rivittyminen](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/MontaAutoa.png)
 
+# Tavoite
+Sivujen näkyminen luettavassa muodossa sekä pienillä että suurilla näytöillä:
+
+![Flex-asettelu](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/CardsFlex.png)
 
 # Float
 
@@ -88,7 +92,7 @@ Sivu muodostuu korteista, joiden tyyli on määritelty luokassa `.card`. Kortit 
 }
 ```
 # Flex
-![Flex-asettelu](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/CardsFlex.png)
+
 
 ## Tyylitiedosto
 Sivu muodostuu korteista, joiden tyyli on määritelty luokassa `.card`. Kortit sisällytetään konttiin, jonka luokka on `.card-goup`. 
