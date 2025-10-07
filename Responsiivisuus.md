@@ -21,7 +21,21 @@ Kaikissa esimerekissä on käytetty samaa `.handlebars.tiedostoa, jonka sisält�
                 <button class="vapaana" type="button">Näytä</button>
             </div>
         </div>
-        
+
+        <div class="card"><img class="vehicle-image" src="/images/XUX-682.png" />
+            <div class="card-body">
+                <h4 class="card-title">XUX-682  <br>on ajossa</h4>
+                <p class="card-text">Joku auto ja malli<br />henkilömäärä 5<br />automaatti </p>
+                <button class="ajossa" type="button">Näytä</button>
+            </div>
+        </div>
+        <div class="card"><img class="vehicle-image" src="/images/XUX-682.png" />
+            <div class="card-body">
+                <h4 class="card-title">XUX-682  <br>on ajossa</h4>
+                <p class="card-text">Joku auto ja malli<br />henkilömäärä 5<br />automaatti </p>
+                <button class="ajossa" type="button">Näytä</button>
+            </div>
+        </div>
         <div class="card"><img class="vehicle-image" src="/images/XUX-682.png" />
             <div class="card-body">
                 <h4 class="card-title">XUX-682  <br>on ajossa</h4>
@@ -31,7 +45,12 @@ Kaikissa esimerekissä on käytetty samaa `.handlebars.tiedostoa, jonka sisält�
         </div>
     </div>
 </body>
+</body>
 ```
+Autojen tietoja on tarkoituksella enemmän, kuin autoja on todellisuudessa. Tällä pyritään selvittämään, miten autokortit rivittyvät eri näyttötarkkuuksilla.
+
+<img width="1535" height="1071" alt="image" src="https://github.com/user-attachments/assets/a03a4f7a-34a7-46d7-97b9-49dcc6c40ac4" />
+
 
 # Float
 
@@ -56,7 +75,7 @@ Sivu muodostuu korteista, joiden tyyli on määritelty luokassa `.card`. Kortit 
 /* Individual card styling */
 .card {
     /* Set card width to 25% for 4 columns */
-    flex: 25%;
+    flex: none;
     margin: 1%;
     background: #ffffff;
     border: 1px solid #ddd;
@@ -66,7 +85,7 @@ Sivu muodostuu korteista, joiden tyyli on määritelty luokassa `.card`. Kortit 
 }
 /* Responsive adjustments for small screens*/
 @media (min-width: 600px) {
-    .card-group {
+    .card{
         flex: 100%;
     } 
 }
