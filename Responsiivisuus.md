@@ -90,3 +90,17 @@ Sivu muodostuu korteista, joiden tyyli on määritelty luokassa `.card`. Kortit 
     } 
 }
 ```
+Kuvien koon aisoissa pitämiseksi on käytetty mediakyselyä:
+```css
+.vehicle-image {
+    /* Set image size relative to viewport width (4 columns)*/
+    width: 25vw;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    /* Adjust width for smaller screens */
+    @media (max-width: 600px) {
+        width: 80vw;
+    }
+}
+```
