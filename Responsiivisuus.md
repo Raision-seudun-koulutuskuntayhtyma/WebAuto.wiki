@@ -53,7 +53,37 @@ Autojen tietoja on tarkoituksella enemmän, kuin autoja on todellisuudessa. Täl
 
 
 # Float
+```css
+/* Set size to follow parent's size*/
+* {
+    box-sizing: border-box;
+}
 
+* Card layout for vehicle list */
+.card-group {
+    float: left;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Individual card styling */
+.card {
+    float: left;
+    /* Set card width to 25% for 4 columns */
+    width: 25%;
+    margin: 1%;
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 10px;
+    /* Adjust width for smaller screens */
+    @media (max-width: 600px) {
+        width: 100%;
+    }
+    
+}
+```
 # Flex
 ![Flex-asettelu](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/CardsFlex.png)
 
@@ -91,6 +121,7 @@ Sivu muodostuu korteista, joiden tyyli on määritelty luokassa `.card`. Kortit 
 }
 ```
 Kuvien koon aisoissa pitämiseksi on käytetty mediakyselyä:
+
 ```css
 .vehicle-image {
     /* Set image size relative to viewport width (4 columns)*/
