@@ -1,5 +1,38 @@
 Koska sovellusta käytetään enimmäkseen puhelimen avulla, sivujen suunnittelussa noudatetaan **Mobile First**-ajattelua. Näytön koon mukaan skaalautuvat sivut voidaan tehdä useilla eri tekniikoilla. Seuraavassa on esimerkkejä sivujen toteuttamisesta **Float**, **Flex** ja **Grid layout** tekniikoiden avulla. Esimerkeissä on käytetty staattisia elementtejä yksinkertaisuuden vuoksi. Viimeisessä esimerkissä on tuotantoon valittu vaihtoehto, jossa on myös käytetty dynaamisia elementtejä.
 
+Kaikissa esimerekissä on käytetty samaa `.handlebars.tiedostoa, jonka sisältö on seuraava:
+
+```handlebars
+<body>
+    <div class="card-group">
+        
+        <div class="card"><img class="vehicle-image" src="/images/FNK-129.png" />
+            <div class="card-body">
+                <h4 class="card-title">FNK-129  <br>on vapaana</h4>
+                <p class="card-text">Joku auto ja malli<br />henkilömäärä 5<br />automaatti </p>
+                <button class="vapaana" type="button">Näytä</button>
+            </div>
+        </div>
+
+        <div class="card"><img class="vehicle-image" src="/images/FPB-343.png" />
+            <div class="card-body">
+                <h4 class="card-title">FPB-343  <br>on vapaana</h4>
+                <p class="card-text">Joku auto ja malli<br />henkilömäärä 5<br />automaatti </p>
+                <button class="vapaana" type="button">Näytä</button>
+            </div>
+        </div>
+        
+        <div class="card"><img class="vehicle-image" src="/images/XUX-682.png" />
+            <div class="card-body">
+                <h4 class="card-title">XUX-682  <br>on ajossa</h4>
+                <p class="card-text">Joku auto ja malli<br />henkilömäärä 5<br />automaatti </p>
+                <button class="ajossa" type="button">Näytä</button>
+            </div>
+        </div>
+    </div>
+</body>
+```
+
 # Float
 
 # Flex
