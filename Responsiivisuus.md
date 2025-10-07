@@ -53,6 +53,9 @@ Autojen tietoja on tarkoituksella enemmän, kuin autoja on todellisuudessa. Täl
 
 
 # Float
+
+## Tyylitiedosto
+Sivu muodostuu korteista, joiden tyyli on määritelty luokassa `.card`. Kortit sisällytetään konttiin, jonka luokka on `.card-goup`. 
 ```css
 /* Set size to follow parent's size*/
 * {
