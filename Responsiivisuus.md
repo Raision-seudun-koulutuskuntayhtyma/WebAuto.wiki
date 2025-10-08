@@ -84,6 +84,7 @@ Sivu muodostuu korteista, joiden tyyli on määritelty luokassa `.card`. Kortit 
     border-radius: 5px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     padding: 10px;
+
     /* Adjust width for smaller screens */
     @media (max-width: 600px) {
         width: 100%;
