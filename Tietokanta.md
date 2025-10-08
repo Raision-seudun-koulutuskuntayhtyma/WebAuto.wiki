@@ -44,3 +44,36 @@ CREATE ROLE websovellus WITH
   NOBYPASSRLS
   ENCRYPTED PASSWORD 'SCRAM-SHA-256$4096:CT+8QCdqwzCdubnkUsy9+w==$5X3iU53rqFI+S+S2DP8TT9ZuxK3DnvPUwWGph/VdYPo=:SoofVwqf7dtqxBu0OE4zsddUnG4bV961J6qJ+WPGbNY=';
 ```
+Autojen tilatiedon saamiseksi luotiin näkymä `autojen_tila`:
+
+```sql
+(
+         SELECT auto.rekisterinumero,
+            auto.merkki,
+            auto.malli,
+            auto.henkilomaara,
+            auto.automaatti,
+            'vapaana'::text AS status
+           FROM auto
+          WHERE auto.kaytettavissa = true
+        EXCEPT
+         SELECT auto.rekisterinumero,
+            auto.merkki,
+            auto.malli,
+            auto.henkilomaara,
+            auto.automaatti,
+            'vapaana'::text AS status
+           FROM auto
+             JOIN lainaus ON auto.rekisterinumero::text = lainaus.rekisterinumero::text
+          WHERE auto.kaytettavissa = true AND lainaus.palautusaika IS NULL
+) UNION
+ SELECT auto.rekisterinumero,
+    auto.merkki,
+    auto.malli,
+    auto.henkilomaara,
+    auto.automaatti,
+    'ajossa'::text AS status
+   FROM auto
+     JOIN lainaus ON auto.rekisterinumero::text = lainaus.rekisterinumero::text
+  WHERE auto.kaytettavissa = true AND lainaus.palautusaika IS NULL;
+```
