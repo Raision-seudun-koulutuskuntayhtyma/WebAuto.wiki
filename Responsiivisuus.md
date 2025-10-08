@@ -112,6 +112,7 @@ Sivu muodostuu korteista, joiden tyyli on määritelty luokassa `.card`. Kortit 
 
 /* Individual card styling */
 .card {
+    
     /* Prevent cards to occupy empty space in the page*/
     flex: none;
     margin: 1%;
@@ -121,6 +122,7 @@ Sivu muodostuu korteista, joiden tyyli on määritelty luokassa `.card`. Kortit 
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     padding: 10px;
 }
+
 /* Responsive adjustments for small screens*/
 @media (min-width: 600px) {
     .card{
@@ -132,11 +134,13 @@ Kuvien koon aisoissa pitämiseksi on käytetty mediakyselyä:
 
 ```css
 .vehicle-image {
+
     /* Set image size relative to viewport width (4 columns)*/
     width: 25vw;
     height: auto;
     border-radius: 5px;
     margin-bottom: 15px;
+
     /* Adjust width for smaller screens */
     @media (max-width: 600px) {
         width: 80vw;
