@@ -66,7 +66,7 @@ Sivu muodostuu korteista, joiden tyyli on määritelty luokassa `.card`. Kortit 
     box-sizing: border-box;
 }
 
-* Card layout for vehicle list */
+*/ Card layout for vehicle list */
 .card-group {
     float: left;
     gap: 20px;
