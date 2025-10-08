@@ -135,7 +135,7 @@ Kuvien koon aisoissa pitämiseksi on käytetty mediakyselyä:
 ```css
 .vehicle-image {
 
-    /* Set image size relative to viewport width (4 columns)*/
+    /* Set image size relative to viewport width */
     width: 25vw;
     height: auto;
     border-radius: 5px;
