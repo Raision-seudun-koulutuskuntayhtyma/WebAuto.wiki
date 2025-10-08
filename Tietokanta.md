@@ -44,9 +44,10 @@ CREATE ROLE websovellus WITH
   NOBYPASSRLS
   ENCRYPTED PASSWORD 'SCRAM-SHA-256$4096:CT+8QCdqwzCdubnkUsy9+w==$5X3iU53rqFI+S+S2DP8TT9ZuxK3DnvPUwWGph/VdYPo=:SoofVwqf7dtqxBu0OE4zsddUnG4bV961J6qJ+WPGbNY=';
 ```
-Autojen tilatiedon saamiseksi luotiin näkymä `autojen_tila`:
+Autojen tilatiedon saamiseksi luotiin näkymä `autojen_tila`, jota käytetään sivulla `vehicleList.handlebars`:
 
 ```sql
+CREATE VIEW autojen_tila AS
 (
          SELECT auto.rekisterinumero,
             auto.merkki,
@@ -77,3 +78,29 @@ Autojen tilatiedon saamiseksi luotiin näkymä `autojen_tila`:
      JOIN lainaus ON auto.rekisterinumero::text = lainaus.rekisterinumero::text
   WHERE auto.kaytettavissa = true AND lainaus.palautusaika IS NULL;
 ```
+`websovellus`-käyttäjälle annetaan `SELECT`- ja `REFERENCES`-oikeus näkymään.
+
+Näkymä `aktiivinen_ajo` hakee tietokannasta ajossa olevan auton tiedot. Sitä käytetään `vehicleDetail.handlebars`-sivun tuottamiseen.
+
+```sql
+-- View: public.aktiivinen_ajo
+
+-- DROP VIEW public.aktiivinen_ajo;
+
+CREATE OR REPLACE VIEW public.aktiivinen_ajo
+ AS
+ SELECT rekisterinumero,
+    (etunimi::text || ' '::text) || sukunimi::text AS kuljettaja,
+    tarkoitus,
+    otto
+   FROM ajopaivakirja
+  WHERE palautus IS NULL;
+
+ALTER TABLE public.aktiivinen_ajo
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.aktiivinen_ajo TO postgres;
+GRANT SELECT, REFERENCES ON TABLE public.aktiivinen_ajo TO websovellus;
+
+```
+
