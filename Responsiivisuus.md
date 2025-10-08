@@ -147,3 +147,5 @@ Kuvien koon aisoissa pitämiseksi on käytetty mediakyselyä:
     }
 }
 ```
+
+> :bulb: CSS-määrityksissä voi käyttää useita eri yksiköitä koon määrittämiseen. [ks. W3 Schools:n sivut](https://www.w3schools.com/cssref/css_units.php)
