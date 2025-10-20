@@ -11,7 +11,7 @@ Tyyliemäärityksissä käytettävät luokat ilmenevät seuraavasta taulukosta.
 `.card-group` | Autokorttien ryhmä: float, välit ja marginaalit
 `.card-ajossa` | Autokortin muotoilut (ajossa): float, värit, välit ja marginaalit
 `.card-vapaana` | Autokortin muotoilut (vapaana): float, värit, välit ja marginaalit
-`.vehicle-Image | Auton kuvan skaalaus ja reunat
+`.vehicle-Image` | Auton kuvan skaalaus ja reunat
 `.card-body` | Autokortin marginaalit
 `.card-title` | Autokortin otsikon asetukset
 `.card-text` | Autokortin leipätekstin asetukset
