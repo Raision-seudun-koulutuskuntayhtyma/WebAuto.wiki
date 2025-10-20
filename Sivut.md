@@ -4,6 +4,10 @@ Sovelluksen sivut on tallennettu `views`-hakemistoon. Sivuissa on HTML-dokumenti
 | Sivu | Tarkoitus | Dynaamisen datan avaimet |
 |---|---|---|
 `/` | Aloitussivu: kirjautuminen | `username`, `password`
-`/vehicles` | Luettelo ajoneuvoista ja niiden tila | Tulosjoukko: `vehicleList`. Sarakkeet: `rekisterinumero`, `merkki`, `malli`, `paikkoja`, `automaatti` ja `status`.
+`/vehicleList` | Luettelo ajoneuvoista ja niiden tila | Tulosjoukko: `vehicleList`. Sarakkeet: `rekisterinumero`, `merkki`, `malli`, `paikkoja`, `automaatti` ja `status`.
 `/vehicleDetail` | Yksittäisen ajossa olevan auton tiedot | Sarakkeet: `rekisterinumero`, `kuljettaja`, `tarkoitus`, `otto`.
 `/diary` | Kaikkien autojen ajopäiväkirjat yhdessä taulukossa | Tulosjoukko: `diaryData`. Sarakkeet ks. [tietokantadokumentaatio](https://github.com/TiViOpetus/Autolainaus_hallinta/wiki/Yll%C3%A4pit%C3%A4jille#ajop%C3%A4iv%C3%A4kirja) 
+
+## VehicleList
+
+![Autoluettelo-sivu](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/VehicleListPage.png)
