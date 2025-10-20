@@ -28,3 +28,9 @@ Koko sivua koskeva mediakysely määrittelee alle 600 px leveiden näyttöjen to
     } 
 }
 ```
+## Luokkien dynaaminen valinta
+Handlebars-tiedostossa voidaan valita elementin luokka dynaamisesti sivun renderöintidatan perusteella.Tästä syystä osa luokkien nimistä on suomeksi. Tietokannasta saatavan suomenkielisen tiedon perusteella valitaan sopiva luokka tiedon näyttämiseen. Seuraavassa esimerkissä on `vehiclelist.handlebars`-tiedostossa tehtyjä tyyliasetuksia:
+
+```handlebars
+
+```
