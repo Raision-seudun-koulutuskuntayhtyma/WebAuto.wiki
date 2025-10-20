@@ -10,4 +10,11 @@ Sovelluksen sivut on tallennettu `views`-hakemistoon. Sivuissa on HTML-dokumenti
 
 ## VehicleList
 
+Sivulla nälyvät kaikki autot kortteina. Alle 600 px leveydellä autot ovat yhdessä sarakkeessa. Suuremmilla resoluutioilla enintään 4 saraketta.
+
 ![Autoluettelo-sivu](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/VehicleListPage.png)
+
+Painikkeilla avataan auton tarkemmat tiedot VehicleDetail-sivulta.
+
+## VehicleDetail
+Auton käyttäjän tiedot ja ajon tarkoitus sekä aloitusaika näkyvät sivulla. 
