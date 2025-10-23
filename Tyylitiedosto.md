@@ -2,6 +2,11 @@
 
 Sovelluksen tyylit on määritelty tiedostossa `styles.css`. Se sijaitsee `public`-hakmistossa. Käytettävä tyylitiedosto on määritelty `main.handlebars`-tiedostossa, joka on tallennettu hakemistoon `views/layouts`.
 
+## Sivuston värit
+Sivujen elementeissä käytetään Rasekon graafisen ohjeistuksen mukaisia värejä.
+
+![Rasekon värimääritykset](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/RasekoColors.png)
+
 ## CSS-luokat
 Tyyliemäärityksissä käytettävät luokat ilmenevät seuraavasta taulukosta.
 
