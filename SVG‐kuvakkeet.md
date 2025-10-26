@@ -25,7 +25,12 @@ Seuraavassa esimerkissä on osa SVG Sprite -tiedoston sisällöstä:
 ```
 Tiedoston alussa on `<svg>`-tagi, jolla kerrotaan, että sisältö on SVG-grafiikkaa. `<defs>`-tagin sisällä määritellään yksittäiset SVG-kuvakkeet. Niiden koodi puolestaan sijoitetaan `<symbol>`-tagin sisälle. XML-attribuutteina käytetään symbolin nimeä `id` sekä alkuperäisen koon määrittävää `viewBox`-attribuuttia. Esimerkissä se on 25 x 25 px. Monimutkaisemmat kuviot muodostuvat poluista, jotka sijaitsevat `<path>`-tagin sisällä. Niihin sisältyy myös tyylimääritykset, kuten viivan väri ja objektin täyttöväri.
 
-Vektorigrafiikkaohjelmat tuottavat tarvittavat tiedostot. Esimerkkien kuvat on tehty **Affinity Designer**-ohjelmalla piirtämällä kuvat ja viemällä ne SVG-tiedostoiksi. Niissä on SVG Image Sprite -tallennuksen kannalta ylimääräisiä tietoja, jotka poistetaan. Seuraavassa esimerkissä on raaka piirto-ohjlman tuottama SVG-tiedosto:
+Vektorigrafiikkaohjelmat tuottavat tarvittavat tiedostot. Esimerkkien kuvat on tehty **Affinity Designer**-ohjelmalla piirtämällä kuvat ja viemällä ne SVG-tiedostoiksi. Ohjelmalla on piirretty kuvakkeet ns. Artboardeille, jotka on viety piirtämisen jälkeen SVG-tiedostoiksi. Ohjelman oikeassa reunassa nähdään SVG Sprite -tuotantoon sopivat vientiasetukset, joista ohjelmaan on tehty oma valinta (Preset SVGSprite), jota käyttämällä oikeat asetukset saadaan valittua kerralla.
+
+<img alt="image" src="https://github.com/user-attachments/assets/e935f5d4-ece3-4efc-b0fa-c1ebb3dda88a" />
+
+
+Niissä on SVG Image Sprite -tallennuksen kannalta ylimääräisiä tietoja, jotka poistetaan. Seuraavassa esimerkissä on raaka piirto-ohjlman tuottama SVG-tiedosto:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg width="100%" height="100%" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;"><rect id="Artboard2" x="0.401" y="0.397" width="24" height="24" style="fill:none;"/><path d="M14.693,4.512l4.582,3.33l-2.291,3.153l3.707,1.205l-1.75,5.387l-3.707,-1.204l-0,3.898l-5.665,0l-0,-3.898l-3.708,1.204l-1.75,-5.387l3.707,-1.205l-2.291,-3.153l4.583,-3.33l2.291,3.154l2.292,-3.154Z" style="fill:none;stroke:#000;stroke-width:1px;"/></svg>
