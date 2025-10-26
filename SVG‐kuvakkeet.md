@@ -79,7 +79,7 @@ style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:
 ``` 
 > :bulb: Visual Studio Code avaa SVG-kuvat oletuksena katselutilaan. Klikkaa hiiren 2-painikkeella tiedoston välilehteä ja valitse `Reopen Editor With...` ja valitse `Text Editor`.
 
-Alkuperäisessä tiedostossa näkyvät `viewBox`:n koko. Ensimmäinen `rect id="Artboard2"` on SVG-kuvan tausta, jota ei tuola varsinaiseen kuvakeen koodiin. Seuraava määritys, joka alkaa merkinnällä `<path d=` on varsinainen piirros, jonka koodi otetaan talteen `</svg>`-päättötagiin asti. Muunnettu kuvake näyttää seuraavalta:
+Alkuperäisessä tiedostossa näkyy tarvittava `viewBox`:n koko. Ensimmäinen `rect id="Artboard2"` on SVG-kuvan tausta, jota ei tuoda varsinaiseen kuvakkeen koodiin. Seuraava määritys, joka alkaa merkinnällä `<path d=` on varsinainen piirros, jonka koodi otetaan talteen `</svg>`-päättötagiin asti. Muunnettu kuvake näyttää seuraavalta:
 
 ```xml
 <symbol id="star" viewBox="0 0 24 24">
