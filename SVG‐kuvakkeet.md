@@ -2,15 +2,18 @@
 
 <img alt="image" src="https://github.com/user-attachments/assets/6c684af2-5c9e-4cbe-a7f3-19495b7c1d76" />
 
-Web-fonttien lisäksi kuvakkeita voi luoda **SVG**-tiedostojen avulla. CSS-tiedostoja muotoiluilla kuvakkeiden ominaisuuksien muuttaminen saattaa olla hankalaa silloin, kun SVG-kuvaa ei upoteta html-dokumenttiin. Ratkaisuna on **SVG Sprite** -tiedostojen luominen. Ne ovat **XML**-tiedostoja, jotka tallennetaan `.svg`-päätteellä. Tiedoston sisälle sijoitetaan erillisten SVG-tiedostojen koodi.
+Web-fonttien lisäksi kuvakkeita voi luoda **SVG**-tiedostojen avulla. CSS-tiedostoja muotoiluita käyttämällä kuvakkeiden ominaisuuksien muuttaminen saattaa muodostua hankalasi silloin, kun SVG-kuvaa ei upoteta html-dokumenttiin. Ratkaisuna on **SVG Sprite** -tiedostojen luominen. Ne ovat **XML**-tiedostoja, jotka tallennetaan `.svg`-päätteellä. Tiedoston sisälle sijoitetaan erillisten SVG-tiedostojen koodi.
+
+Seuraavassa esimerkissä on osa SVG Sprite -tiedoston sisällöstä:
+
 ```xml
 ?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <symbol id="openFolder" viewBox="0 0 0 24 24">
+    <symbol id="openFolder" viewBox="0 0 24 24">
         <path d="M2.106,6.677l-0.112,14.224l17.254,-0.128l0.223,-17.674l-7.372,-0l-0,3.45l-9.993,0.128Z" style="fill:none;stroke:#000;stroke-width:1px;"/><path d="M19.409,6.652l3.354,0l-3.515,14.121" style="fill:none;stroke:#000;stroke-width:1px;"/>
     </symbol>
-    <symbol id="openFolderColor" viewBox="0 0 0 24 24">
+    <symbol id="openFolderColor" viewBox="0 0 24 24">
         <path d="M2.106,6.677l-0.112,14.224l17.254,-0.128l0.223,-17.674l-7.372,-0l-0,3.45l-9.993,0.128Z" style="fill:#E5A91A;stroke:#000;stroke-width:1px;"/><path d="M19.409,6.652l3.354,0l-3.515,14.121" style="fill:725500;stroke:#000;stroke-width:1px;"/>
     </symbol>
 
@@ -19,13 +22,15 @@ Web-fonttien lisäksi kuvakkeita voi luoda **SVG**-tiedostojen avulla. CSS-tiedo
 </defs>
 </svg
 ```
-Tiedoston alussa on `<svg>`-tagi, jolla kerrotaan että sisältö on SVG-grafiikkaa. `<defs>`-tagin sisällä määritellään yksittäiset SVG-kuvakkeet. Niiden koodi sijoitetaan `<symbol>`-tagin sisälle. XML-attribuutteina käytetään symbolin nimeä `id` ja `viewBox` määrittelee symbolin alkuperäisen koon. Esimerkissä se on 25 x 25 px. Monimutkaisemmat kuviot muodostuvat poluista, jotka sijaitsevat `<path>`-tagin sisällä. Niihin sisältyy myös tyylimääritykset, kuten viivan väri ja objektin täyttöväri.
+Tiedoston alussa on `<svg>`-tagi, jolla kerrotaan, että sisältö on SVG-grafiikkaa. `<defs>`-tagin sisällä määritellään yksittäiset SVG-kuvakkeet. Niiden koodi puolestaan sijoitetaan `<symbol>`-tagin sisälle. XML-attribuutteina käytetään symbolin nimeä `id` sekä alkuperäisen koon määrittävää `viewBox`-attribuuttia. Esimerkissä se on 25 x 25 px. Monimutkaisemmat kuviot muodostuvat poluista, jotka sijaitsevat `<path>`-tagin sisällä. Niihin sisältyy myös tyylimääritykset, kuten viivan väri ja objektin täyttöväri.
 
 Vektorigrafiikkaohjelmat tuottavat tarvittavat tiedostot. Esimerkkien kuvat on tehty **Affinity Designer**-ohjelmalla piirtämällä kuvat ja viemällä ne SVG-tiedostoiksi. Niissä on SVG Image Sprite -tallennuksen kannalta ylimääräisiä tietoja, jotka poistetaan. Seuraavassa esimerkissä on raaka piirto-ohjlman tuottama SVG-tiedosto:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg width="100%" height="100%" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;"><rect id="Artboard2" x="0.401" y="0.397" width="24" height="24" style="fill:none;"/><path d="M14.693,4.512l4.582,3.33l-2.291,3.153l3.707,1.205l-1.75,5.387l-3.707,-1.204l-0,3.898l-5.665,0l-0,-3.898l-3.708,1.204l-1.75,-5.387l3.707,-1.205l-2.291,-3.153l4.583,-3.33l2.291,3.154l2.292,-3.154Z" style="fill:none;stroke:#000;stroke-width:1px;"/></svg>
 ``` 
+> :bulb: Visual Studio Code avaa SVG-kuvat oletuksena katselutilaan. Klikkaa hiiren 2-painikkeella tiedoston välilehteä ja valitse `Reopen Editor With...` ja valitse `Text Editor`.
+
 Alkuperäisessä tiedostossa näkyvät `viewBox`:n koko. Ensimmäinen `rect id="Artboard2"` on SVG-kuvan tausta, jota ei tuola varsinaiseen kuvakeen koodiin. Seuraava määritys, joka alkaa merkinnällä `<path d=` on varsinainen piirros, jonka koodi otetaan talteen `</svg>`-päättötagiin asti. Muunnettu kuvake näyttää seuraavalta:
 
 ```xml
