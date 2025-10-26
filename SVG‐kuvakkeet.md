@@ -39,7 +39,7 @@ Alkuperäisessä tiedostossa näkyvät `viewBox`:n koko. Ensimmäinen `rect id="
         <path d="M14.693,4.512l4.582,3.33l-2.291,3.153l3.707,1.205l-1.75,5.387l-3.707,-1.204l-0,3.898l-5.665,0l-0,-3.898l-3.708,1.204l-1.75,-5.387l3.707,-1.205l-2.291,-3.153l4.583,-3.33l2.291,3.154l2.292,-3.154Z" style="fill:none;stroke#000;stroke-width:1px;"/>
     </symbol>
 ```
-Koodissa on kovakoodatut värisävyt `style="ill:none;stroke#000;`. Jos niitä halutaan muuttaa ohjelmallisesti, ne voidaan muuttaa CSS-muutujiksi, kuten seuraavassa on tehty:
+Koodissa on kovakoodatut värisävyt `style="fill:none;stroke#000;`. Jos niitä halutaan muuttaa ohjelmallisesti, ne voidaan muuttaa CSS-muutujiksi, kuten seuraavassa on tehty:
 
 ```xml
 <symbol id="star" viewBox="0 0 24 24">
