@@ -69,14 +69,13 @@ Koodissa on kovakoodatut värisävyt `style="fill:none;stroke#000;`. Jos niitä 
 :root {
     --icon-stroke-color: black;
     --icon-fill-color: none;
-
+}
 ...
 
 .icon-enermous-red{
     width: 8em;
     height: 8em;
     --icon-fill-color: red;
-}
 }
 ```
 ## SVG Sprite ja CSS HTML-tiedostossa
