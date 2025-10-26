@@ -55,7 +55,7 @@ Koodissa on kovakoodatut värisävyt `style="ill:none;stroke#000;`. Jos niitä h
 }
 }
 ```
-Sivun koodissa kuvakeen muoto määritellään yksilöllisen tunnisteen ja tyyli luokan `class` perusteella. Kuva ladataan ``<use>`-tagin sisällä ja kuvan id kirjoitetaan yhteen kuvan hakemistopolun kansse. Seuraavassa koodissa ladataan `images`-hakemistosta sijaitsevasta `sprites.svg`-tiedostosta kuvake jonka tunniste on `star`. Kuvan CSS-luokaksi määritellään `icon-enermous-red`.
+Sivun koodissa kuvakeen muoto määritellään yksilöllisen tunnisteen ja tyyli luokan `class` perusteella. Kuva ladataan `<use>`-tagin sisällä ja kuvan id kirjoitetaan yhteen kuvan hakemistopolun kanssa. Seuraavassa koodissa ladataan `images`-hakemistosta sijaitsevasta `sprites.svg`-tiedostosta kuvake jonka tunniste on `star`. Kuvan CSS-luokaksi määritellään `icon-enermous-red`.
 
 ```html
 <body>
