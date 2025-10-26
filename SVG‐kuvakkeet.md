@@ -1,6 +1,7 @@
 # Vektorigrafiikkaan perustuvat kuvakkeet
 
-<img alt="image" src="https://github.com/user-attachments/assets/6c684af2-5c9e-4cbe-a7f3-19495b7c1d76" />
+<img alt="image" src="https://github.com/user-attachments/assets/c8772453-2f80-4337-a731-0a215c47559e" />
+
 
 Web-fonttien lisäksi kuvakkeita voi luoda **SVG**-tiedostojen avulla. CSS-tiedostoja muotoiluita käyttämällä kuvakkeiden ominaisuuksien muuttaminen saattaa muodostua hankalasi silloin, kun SVG-kuvaa ei upoteta html-dokumenttiin. Ratkaisuna on **SVG Sprite** -tiedostojen luominen. Ne ovat **XML**-tiedostoja, jotka tallennetaan `.svg`-päätteellä. Tiedoston sisälle sijoitetaan erillisten SVG-tiedostojen koodi.
 
