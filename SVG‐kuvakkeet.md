@@ -5,6 +5,7 @@
 
 Web-fonttien lisäksi kuvakkeita voi luoda **SVG**-tiedostojen avulla. CSS-tiedostoja muotoiluita käyttämällä kuvakkeiden ominaisuuksien muuttaminen saattaa muodostua hankalasi silloin, kun SVG-kuvaa ei upoteta html-dokumenttiin. Ratkaisuna on **SVG Sprite** -tiedostojen luominen. Ne ovat **XML**-tiedostoja, jotka tallennetaan `.svg`-päätteellä. Tiedoston sisälle sijoitetaan erillisten SVG-tiedostojen koodi.
 
+## SVG Image Sprite -tiedoston rakentaminen
 Seuraavassa esimerkissä on osa SVG Sprite -tiedoston sisällöstä:
 
 ```xml
@@ -61,6 +62,8 @@ Koodissa on kovakoodatut värisävyt `style="fill:none;stroke#000;`. Jos niitä 
 ```
 `var(--icon-fill-color)` ja  `var(--icon-stroke-color)` viittaavat CSS-tiedostossa määriteltyihin muuttujiin. Yleensä ne määritellään globaaleiksi `:root`-määrityksellä. Seuraavassa katkelmassa on `styles.css`-tiedoston määritykset väreille:
 
+## CSS-tiedoston muokkaaminen
+
 ```css
 /* Set a global variables to change colors in icons */
 :root {
@@ -76,6 +79,8 @@ Koodissa on kovakoodatut värisävyt `style="fill:none;stroke#000;`. Jos niitä 
 }
 }
 ```
+## SVG Sprite ja CSS HTML-tiedostossa
+
 Sivun koodissa kuvakeen muoto määritellään yksilöllisen tunnisteen ja tyyli luokan `class` perusteella. Kuva ladataan `<use>`-tagin sisällä ja kuvan id kirjoitetaan yhteen kuvan hakemistopolun kanssa. Seuraavassa koodissa ladataan `images`-hakemistosta sijaitsevasta `sprites.svg`-tiedostosta kuvake jonka tunniste on `star`. Kuvan CSS-luokaksi määritellään `icon-enermous-red`.
 
 ```html
