@@ -25,13 +25,13 @@ Seuraavassa esimerkissä on osa SVG Sprite -tiedoston sisällöstä:
 </defs>
 </svg
 ```
-Tiedoston alussa on `<svg>`-tagi, jolla kerrotaan, että sisältö on SVG-grafiikkaa. `<defs>`-tagin sisällä määritellään yksittäiset SVG-kuvakkeet. Niiden koodi puolestaan sijoitetaan `<symbol>`-tagin sisälle. XML-attribuutteina käytetään symbolin nimeä `id` sekä alkuperäisen koon määrittävää `viewBox`-attribuuttia. Esimerkissä se on 25 x 25 px. Monimutkaisemmat kuviot muodostuvat poluista, jotka sijaitsevat `<path>`-tagin sisällä. Niihin sisältyy myös tyylimääritykset, kuten viivan väri ja objektin täyttöväri.
+Tiedoston alussa on `<svg>`-tagi, jolla kerrotaan, että sisältö on SVG-grafiikkaa. `<defs>`-tagin sisällä määritellään yksittäiset SVG-kuvakkeet. Niiden koodi puolestaan sijoitetaan `<symbol>`-tagin sisälle. XML-attribuutteina käytetään symbolin nimeä `id` sekä alkuperäisen koon määrittävää `viewBox`-attribuuttia. Esimerkissä se on 25 x 25 px. Monimutkaisemmat kuviot muodostuvat poluista, jotka sijaitsevat `<path>`-tagin sisällä. Niihin sisältyy myös tyylimääritykset, kuten viivan väri ja objektin täyttöväri. SVG-grafiikan perusmuodot, kuten viivat (line), suorakulmiot (rectangle) jne. voivat myös esiintyä SVG-tiedoston tageina.
 
 Vektorigrafiikkaohjelmat tuottavat tarvittavat tiedostot. Esimerkkien kuvat on tehty **Affinity Designer**-ohjelmalla piirtämällä kuvat ja viemällä ne SVG-tiedostoiksi. Ohjelmalla on piirretty kuvakkeet ns. Artboardeille, jotka on viety piirtämisen jälkeen SVG-tiedostoiksi. Ohjelman oikeassa reunassa nähdään SVG Sprite -tuotantoon sopivat vientiasetukset, joista ohjelmaan on tehty oma valinta (Preset SVGSprite), jota käyttämällä oikeat asetukset saadaan valittua kerralla.
 
 <img alt="image" src="https://github.com/user-attachments/assets/e935f5d4-ece3-4efc-b0fa-c1ebb3dda88a" />
 
-_ Joukko kuvakkeita Affinit Designer ohjelman Export Persona -tilassa valmiina siirrettäväksi SVG-tiedostoiksi._
+_Joukko kuvakkeita Affinity Designer -ohjelman Export Persona -tilassa valmiina siirrettäväksi SVG-tiedostoiksi._
 
 Vektorigrafiikkaohjelmilla tallennetuissa SVG-tiedosto on SVG Image Sprite -tallennuksen kannalta ylimääräisiä tietoja, jotka poistetaan. Seuraavassa esimerkissä on raaka piirto-ohjlman tuottama SVG-tiedosto:
 
