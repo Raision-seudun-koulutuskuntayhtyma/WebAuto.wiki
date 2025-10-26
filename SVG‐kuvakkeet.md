@@ -98,7 +98,7 @@ Symbolille on annettu nimeksi _star_ antamalla se `id`-attribuutin arvoksi. Alku
 ## CSS-tiedoston muokkaaminen
 
 ```css
-/* Set a global variables to change colors in icons */
+/* Set global variables to change colors in icons */
 :root {
     --icon-stroke-color: black;
     --icon-fill-color: none;
