@@ -17,4 +17,48 @@ Web-fonttien lisäksi kuvakkeita voi luoda **SVG**-tiedostojen avulla. CSS-tiedo
 </defs>
 </svg
 ```
-Tiedoston alussa on `<svg>`-tagi, jolla kerrotaan että sisältö on SVG-grafiikkaa. `<defs>`-tagin sisällä määritellään yksittäiset SVG-kuvakkeet. Niiden koodi sijoitetaan `<symbol>`-tagin sisälle. XML-attrivuutteina käytetään symbolin nimeä `id` ja `viewBox` määrittelee symbolin alkuperäisen koon. Esimerkissä se on 25 x 25 px. Monimutkaisemmat kuviot muodostuvat poluista, jotka sijaitsevat `<path>`-tagin sisällä. Niihin sisältyy myös tyylimääritykset, kun viivan väri ja objektin täyttöväri.
+Tiedoston alussa on `<svg>`-tagi, jolla kerrotaan että sisältö on SVG-grafiikkaa. `<defs>`-tagin sisällä määritellään yksittäiset SVG-kuvakkeet. Niiden koodi sijoitetaan `<symbol>`-tagin sisälle. XML-attrivuutteina käytetään symbolin nimeä `id` ja `viewBox` määrittelee symbolin alkuperäisen koon. Esimerkissä se on 25 x 25 px. Monimutkaisemmat kuviot muodostuvat poluista, jotka sijaitsevat `<path>`-tagin sisällä. Niihin sisältyy myös tyylimääritykset, kuten viivan väri ja objektin täyttöväri.
+
+Vektorigrafiikkaohjelmat tuottavat tarvittavat tiedostot. Esimerkkien kuvat on tehty **Affinity Designer**-ohjelmalla piirtämällä kuvat ja viemällä ne SVG-tiedostoiksi. Niissä on SVG Image Sprite -tallennuksen kannalta ylimääräisiä tietoja, jotka poistetaan. Seuraavassa esimerkissä on raaka piirto-ohjlman tuottama SVG-tiedosto:
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg width="100%" height="100%" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;"><rect id="Artboard2" x="0.401" y="0.397" width="24" height="24" style="fill:none;"/><path d="M14.693,4.512l4.582,3.33l-2.291,3.153l3.707,1.205l-1.75,5.387l-3.707,-1.204l-0,3.898l-5.665,0l-0,-3.898l-3.708,1.204l-1.75,-5.387l3.707,-1.205l-2.291,-3.153l4.583,-3.33l2.291,3.154l2.292,-3.154Z" style="fill:none;stroke:#000;stroke-width:1px;"/></svg>
+``` 
+Alkuperäisessä tiedostossa näkyvät `viewBox`:n koko. Ensimmäinen `rect id="Artboard2"` on SVG-kuvan tausta, jota ei tuola varsinaiseen kuvakeen koodiin. Seuraava määritys, joka alkaa merkinnällä `<path d=` on varsinainen piirros, jonka koodi otetaan talteen `</svg>`-päättötagiin asti. Muunnettu kuvake näyttää seuraavalta:
+
+```xml
+<symbol id="star" viewBox="0 0 24 24">
+        <path d="M14.693,4.512l4.582,3.33l-2.291,3.153l3.707,1.205l-1.75,5.387l-3.707,-1.204l-0,3.898l-5.665,0l-0,-3.898l-3.708,1.204l-1.75,-5.387l3.707,-1.205l-2.291,-3.153l4.583,-3.33l2.291,3.154l2.292,-3.154Z" style="fill:none;stroke#000;stroke-width:1px;"/>
+    </symbol>
+```
+Koodissa on kovakoodatut värisävyt `style="ill:none;stroke#000;`. Jos niitä halutaan muuttaa ohjelmallisesti ne voidaan muuttaa CSS-muutujiksi, kuten seuraavassa on tehty:
+
+```xml
+<symbol id="star" viewBox="0 0 24 24">
+        <path d="M14.693,4.512l4.582,3.33l-2.291,3.153l3.707,1.205l-1.75,5.387l-3.707,-1.204l-0,3.898l-5.665,0l-0,-3.898l-3.708,1.204l-1.75,-5.387l3.707,-1.205l-2.291,-3.153l4.583,-3.33l2.291,3.154l2.292,-3.154Z" style="fill:var(--icon-fill-color);stroke:;stroke-width:1px;"/>
+    </symbol>
+```
+`var(--icon-fill-color)` ja  `var(--icon-stroke-color)` viittaavat CSS-tiedostossa määriteltyihin muuttujiin. Yleensä ne määritellään globaaleiksi `:root`-määrityksellä. Seuraavassa katkelmassa on `styles.css`-tiedoston määritykset väreille:
+
+```css
+/* Set a global variables to change colors in icons */
+:root {
+    --icon-stroke-color: black;
+    --icon-fill-color: none;
+
+...
+
+.icon-enermous-red{
+    width: 8em;
+    height: 8em;
+    --icon-fill-color: red;
+}
+}
+```
+Sivun koodissa kuvakeen muoto määritellään yksilöllisen tunnisteen ja tyyli luokan `class` perusteella. Kuva ladataan ``<use>`-tagin sisällä ja kuvan id kirjoitetaan yhteen kuvan hakemistopolun kansse. Seuraavassa koodissa ladataan `images`-hakemistosta sijaitsevasta `sprites.svg`-tiedostosta kuvake jonka tunniste on `star`. Kuvan CSS-luokaksi määritellään `icon-enermous-red`.
+
+```html
+<body>
+Minun värini on muutettu ohjelmallisesti CSS-luokan avulla:
+    <svg class="icon-enermous-red"><use href="images/sprites.svg#star" /></svg>
+</body>
