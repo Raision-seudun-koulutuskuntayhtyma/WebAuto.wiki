@@ -2,6 +2,7 @@
 
 <img alt="image" src="https://github.com/user-attachments/assets/c8772453-2f80-4337-a731-0a215c47559e" />
 
+_Eri kokoisia ja värisiä SVG-kuvakkeita web-sivulla._
 
 Web-fonttien lisäksi kuvakkeita voi luoda **SVG**-tiedostojen avulla. CSS-tiedostoja muotoiluita käyttämällä kuvakkeiden ominaisuuksien muuttaminen saattaa muodostua hankalasi silloin, kun SVG-kuvaa ei upoteta html-dokumenttiin. Ratkaisuna on **SVG Sprite** -tiedostojen luominen. Ne ovat **XML**-tiedostoja, jotka tallennetaan `.svg`-päätteellä. Tiedoston sisälle sijoitetaan erillisten SVG-tiedostojen koodi.
 
@@ -30,6 +31,7 @@ Vektorigrafiikkaohjelmat tuottavat tarvittavat tiedostot. Esimerkkien kuvat on t
 
 <img alt="image" src="https://github.com/user-attachments/assets/e935f5d4-ece3-4efc-b0fa-c1ebb3dda88a" />
 
+_ Joukko kuvakkeita Affinit Designer ohjelman Export Persona -tilassa valmiina siirrettäväksi SVG-tiedostoiksi._
 
 Vektorigrafiikkaohjelmilla tallennetuissa SVG-tiedosto on SVG Image Sprite -tallennuksen kannalta ylimääräisiä tietoja, jotka poistetaan. Seuraavassa esimerkissä on raaka piirto-ohjlman tuottama SVG-tiedosto:
 
