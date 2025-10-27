@@ -132,9 +132,11 @@ Kuvat tallennetaa `Tiedosto - Tallenna Nimellä - Optimoitu SVG`. Dialogissa ann
 
 <img alt="image" src="https://github.com/user-attachments/assets/5d6e8ab2-1294-4660-bce6-ba1d88764a8b" />
 
-_kdsfkfsda_
+_Asetukset välilehdeltä valitaan heksadesimaalivärikoodit (1) ja poistetaan CSS-attribuuttien muunnos XML-muotoon (2)_
 
 <img width="401" height="472" alt="image" src="https://github.com/user-attachments/assets/422bef86-f3e0-4c89-bef0-9ed1434a233f" />
+
+_SVG-tallennus-sivulta valitaan XML-määritysten poisto (1), lisätään alkuperäisen koon tiedot (2) sekä poistetaan XML-nimiavaruus (3)._
 
 Näillä asetuksilla tallennettu kuva näyttää tekstieditorissa seuraavalta:
 
