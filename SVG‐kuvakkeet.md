@@ -132,5 +132,7 @@ Kuvat tallennetaa `Tiedosto - Tallenna Nimellä - Optimoitu SVG`. Dialogissa ann
 
 <img alt="image" src="https://github.com/user-attachments/assets/5d6e8ab2-1294-4660-bce6-ba1d88764a8b" />
 
+_kdsfkfsda_
 
-<img width="401" height="472" alt="image" src="https://github.com/user-attachments/assets/e52f3983-5788-4211-affe-648118f2095c" />
+<img width="401" height="472" alt="image" src="https://github.com/user-attachments/assets/422bef86-f3e0-4c89-bef0-9ed1434a233f" />
+
