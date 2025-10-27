@@ -148,3 +148,5 @@ Näillä asetuksilla tallennettu kuva näyttää tekstieditorissa seuraavalta:
  <circle cx="12.07" cy="12.072" r="10.74" style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:#000"/>
 </svg>
 ```
+`<svg>`-tagin tiedoista saadaan `viewBox`-attribuutti ja sen arvo. Itse `<svg>`-tagi poistetaan ja korvataan
+`<symbol id="ringUser" viewBox="0 0 24 24">`-tagilla, jossa `id`-attribuutin arvoksi annetaan haluttu kuvakkeen nimi. Päättötagin `</svg>` tilalle tulee `</symbol>`-tagi. Kovakoodattujen väri- ja viivamäärityksien tilalle voidaan laittaa CSS-muuttujat `var(--muuttujan-nimi)`, esim. `style=fill:var(--icon-fill-color)`.
