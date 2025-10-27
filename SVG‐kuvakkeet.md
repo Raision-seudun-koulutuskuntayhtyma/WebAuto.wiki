@@ -90,7 +90,7 @@ Symbolille on annettu nimeksi _star_ antamalla se `id`-attribuutin arvoksi. Alku
 
 ```xml
 <symbol id="star" viewBox="0 0 24 24">
-        <path d="M14.693,4.512l4.582,3.33l-2.291,3.153l3.707,1.205l-1.75,5.387l-3.707,-1.204l-0,3.898l-5.665,0l-0,-3.898l-3.708,1.204l-1.75,-5.387l3.707,-1.205l-2.291,-3.153l4.583,-3.33l2.291,3.154l2.292,-3.154Z" style="fill:var(--icon-fill-color);stroke:;stroke-width:1px;"/>
+        <path d="M14.693,4.512l4.582,3.33l-2.291,3.153l3.707,1.205l-1.75,5.387l-3.707,-1.204l-0,3.898l-5.665,0l-0,-3.898l-3.708,1.204l-1.75,-5.387l3.707,-1.205l-2.291,-3.153l4.583,-3.33l2.291,3.154l2.292,-3.154Z" style="fill:var(--icon-fill-color);stroke:var(--icon-stroke-color);stroke-width:1px;"/>
     </symbol>
 ```
 `var(--icon-fill-color)` ja  `var(--icon-stroke-color)` viittaavat CSS-tiedostossa määriteltyihin muuttujiin. Yleensä ne määritellään globaaleiksi `:root`-määrityksellä. Seuraavassa katkelmassa on `styles.css`-tiedoston määritykset väreille:
