@@ -120,3 +120,8 @@ Sivun koodissa kuvakeen muoto määritellään yksilöllisen tunnisteen ja tyyli
 Minun värini on muutettu ohjelmallisesti CSS-luokan avulla:
     <svg class="icon-enermous-red"><use href="images/sprites.svg#star" /></svg>
 </body>
+```
+## Kuvakkeiden tuottaminen Inkscape-sovelluksella
+SVG-kuvia voidaan tuottaa ilmaisella **Inkscape**-ohjelmalla. Kun kuvake on piirretty oikean kokoiselle arkille, esim. 25 x 25 px on sopiva, voidaan tallentaa kuva SVG-muotoon. Ohjelmalla voi tallentaa useita eri variaatioita SVG-tiedostoista. Sprite-tiedostojen tuottamisessa kannattaa käyttää optimoitua SVG-tiedostomuotoa.
+
+<img alt="image" src="https://github.com/user-attachments/assets/f6ee3e5d-6cc6-40e8-89af-d734714f1489" />
