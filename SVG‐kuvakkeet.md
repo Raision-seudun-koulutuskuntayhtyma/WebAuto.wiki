@@ -64,7 +64,7 @@ Vektorigrafiikkaohjelmat tuottavat tarvittavat tiedostot. Esimerkkien kuvat on t
 
 _Joukko kuvakkeita Affinity Designer -ohjelman Export Persona -tilassa valmiina siirrettäväksi SVG-tiedostoiksi._
 
-Vektorigrafiikkaohjelmilla tallennetuissa SVG-tiedostoissa on SVG Image Sprite -tallennuksen kannalta ylimääräisiä tietoja, jotka poistetaan. Seuraavassa esimerkissä on raaka piirto-ohjlman tuottama SVG-tiedosto:
+Vektorigrafiikkaohjelmilla tallennetuissa SVG-tiedostoissa on SVG Image Sprite -tallennuksen kannalta ylimääräisiä tietoja, jotka poistetaan. Seuraavassa esimerkissä on raaka piirto-ohjelman tuottama SVG-tiedosto:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" 
