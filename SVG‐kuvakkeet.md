@@ -125,3 +125,12 @@ Minun värini on muutettu ohjelmallisesti CSS-luokan avulla:
 SVG-kuvia voidaan tuottaa ilmaisella **Inkscape**-ohjelmalla. Kun kuvake on piirretty oikean kokoiselle arkille, esim. 25 x 25 px on sopiva, voidaan tallentaa kuva SVG-muotoon. Ohjelmalla voi tallentaa useita eri variaatioita SVG-tiedostoista. Sprite-tiedostojen tuottamisessa kannattaa käyttää optimoitua SVG-tiedostomuotoa.
 
 <img alt="image" src="https://github.com/user-attachments/assets/f6ee3e5d-6cc6-40e8-89af-d734714f1489" />
+
+_Kuvassa sivun asetukset on muutettu siten, että yksikkönä on pikselit ja koko on 24 x 24 pikseliä. Tarkkuudeksi asetetaan 72 dpi._
+
+Kuvat tallennetaa `Tiedosto - Tallenna Nimellä - Optimoitu SVG`. Dialogissa annetaan tiedostolle nimi ja määritellään optimointiasetukset:
+
+<img alt="image" src="https://github.com/user-attachments/assets/5d6e8ab2-1294-4660-bce6-ba1d88764a8b" />
+
+
+<img width="401" height="472" alt="image" src="https://github.com/user-attachments/assets/e52f3983-5788-4211-affe-648118f2095c" />
