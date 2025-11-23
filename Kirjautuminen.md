@@ -70,9 +70,9 @@ const session = require('express-session');
 
 // Setup session handler
 app.use(session({
-  secret: 'hippopotamus', // Cookie signing passphrase
-  resave: false, // No saving for unmodified sessions
-  saveUninitialized: false, // No saving for unmodified new sessions
+  secret: 'hippopotamus', // Signing passphrase for cookies
+  resave: false, // Unmodified sessions will not be saved
+  saveUninitialized: false, // Unmodified new sessions will not be saved
   cookie: {
     maxAge: 600000 // Max lifetime for the cookie in ms, 10 minutes
   }
