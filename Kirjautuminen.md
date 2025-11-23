@@ -122,4 +122,4 @@ Esimerkissä aloitussivun `/` `index.handlebars`-lomake lähettää käyttäjät
 <img alt="image" src="https://github.com/user-attachments/assets/8d665691-a596-4f82-833c-20bdb2548ebe" />
 
 
-Sovellus vaatii varautumisen siihen, että yritetään tulla järjestelmään ilman kirjautumista joko tahallisesti tai siten, että sivun URL-osoite on tallentunut selaimen sivuhistoriaan. Jos istuntotiedot ovat puutteelliset, käyttäjä ohjataan takaisin aloitussivulle komennolla `res.redirect('/');`. Siellä annettujen oikeiden kirjautumistietojen jälkeen `/wecome`-reitin koodi luo tarvittavat käyttäjätiedot ja liittää ne istunnon tietoihin.
+Sovellus vaatii varautumisen siihen, että yritetään tulla järjestelmään ilman kirjautumista joko tahallisesti tai siten, että sivun URL-osoite on tallentunut selaimen sivuhistoriaan. Jos istuntotiedot ovat puutteelliset, käyttäjä ohjataan takaisin aloitussivulle komennolla `res.redirect('/');`. Siellä annettujen oikeiden kirjautumistietojen jälkeen `/welcome`-reitin koodi luo tarvittavat käyttäjätiedot ja liittää ne istunnon tietoihin.
