@@ -43,7 +43,9 @@ Kirjautumistiedot käsitellään reitiyksessä ja tulos näytetään `welcome.ha
 
 
 # Käyttäjän pitäminen kirjautuneena
-HTTP- ja HTTPS-protokollaa käytettäessä ei muodosteta samanlaista istuntoa (session) kuin perinteisissä asiakas-palvelin sovelluksissa. Kun käyttäjä suorittaa jonkin operaation ja siirrytään uudelle sivulle, tunnistautumistiedot eivät ole enää käytettävissä, koska teknisesti on kyseessä uusi istunto. Eräs ratkaisu ongelmaan on tallentaa käyttäjän tiedot **evästeeseen** (cookie), joka tallentuu selainkoneeseen. Silloin, kun koneella on eväste käytössään käyttäjätunnuksen ja salasanan asemesta tarkistetaan evästeen tiedot. Jos ne löytyvät selainkoneesta eivätkä ne ole ajallisesti vanhentuneita, voidaan jatkaa palvelimen käyttämistä.
+HTTP- ja HTTPS-protokollaa käytettäessä ei muodosteta samanlaista istuntoa (session) kuin perinteisissä asiakas-palvelin sovelluksissa. Kun käyttäjä suorittaa jonkin operaation ja siirrytään uudelle sivulle, tunnistautumistiedot eivät ole enää käytettävissä, koska teknisesti on kyseessä uusi istunto. Eräs ratkaisu ongelmaan on tallentaa käyttäjän tiedot **evästeeseen** (cookie), joka tallentuu selainkoneeseen. Silloin, kun koneella on eväste käytössään käyttäjätunnuksen ja salasanan asemesta tarkistetaan evästeen tiedot. Jos ne löytyvät selainkoneesta eivätkä ne ole ajallisesti vanhentuneita, voidaan jatkaa palvelimen käyttämistä. Toinen yleisesti käytetty menetelmä on **JWT (JSON Web Tokens)**, joka tarjoaa hieman erilaisen tavan ylläpitää käyttäjätietoja.
+
+## Express-session-kirjasto
 
 Seuraavassa esimerrkissä otetaan käyttöön istuntojen hallinta `express-session`-kirjaston avulla. Kirjasto asennetaan komennolla `npm install express-session` Kirjaston asennuksen jälkeen se otetaan käyttöön ja tehdään tarvittavat asetukset:
 
@@ -123,3 +125,5 @@ Esimerkissä aloitussivun `/` `index.handlebars`-lomake lähettää käyttäjät
 
 
 Sovellus vaatii varautumisen siihen, että yritetään tulla järjestelmään ilman kirjautumista joko tahallisesti tai siten, että sivun URL-osoite on tallentunut selaimen sivuhistoriaan. Jos istuntotiedot ovat puutteelliset, käyttäjä ohjataan takaisin aloitussivulle komennolla `res.redirect('/');`. Siellä annettujen oikeiden kirjautumistietojen jälkeen `/welcome`-reitin koodi luo tarvittavat käyttäjätiedot ja liittää ne istunnon tietoihin.
+
+## Jsonwebtoken-kirjasto
