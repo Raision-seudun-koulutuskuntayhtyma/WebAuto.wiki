@@ -15,6 +15,9 @@ Sovelluksen aloitussivulla pyydetään käyttäjältä käyttäjätunnuksena Ras
     </div>
 </div>
 ```
+
+<img alt="image" src="https://github.com/user-attachments/assets/96b26ccf-26ed-41bb-bc7c-d5b6290ee1a9" />
+
 Kun oletuslomakerakenne luodaan Visual Studio Codessa, `form`-elementin `method` attrbuuttia ei määritellä, jolloin oletustoiminto on `GET`, jonka seurauksena käyttäjätunnus ja salasana näkyvät URL-osoitteessa. `POST`-metodi sijoittaa lomakkeen kenttien arvot sivun `body`-elementtiin, kun lähetyspainiketta painetaan. Silloin, kun tiedot ovat sivun `body`-elementissä, reititys tehdään `POST`-metodilla ja data luetaan `body`-elementistä:
 
 ```javascript
@@ -35,6 +38,10 @@ Kirjautumistiedot käsitellään reitiyksessä ja tulos näytetään `welcome.ha
     </div>
 </body>
 ```
+<img alt="image" src="https://github.com/user-attachments/assets/e3ad5e54-599a-4d3d-bb15-a4724f5b5f99" />
+
+
+
 # Käyttäjän pitäminen kirjautuneena
 HTTP- ja HTTPS-protokollaa käytettäessä ei muodosteta samanlaista istuntoa (session) kuin perinteisissä asiakas-palvelin sovelluksissa. Kun käyttäjä suorittaa jonkin operaation ja siirrytään uudelle sivulle, tunnistautumistiedot eivät ole enää käytettävissä, koska teknisesti on kyseessä uusi istunto. Eräs ratkaisu ongelmaan on tallentaa käyttäjän tiedot **evästeeseen** (cookie), joka tallentuu selainkoneeseen. Silloin, kun koneella on eväste käytössään käyttäjätunnuksen ja salasanan asemesta tarkistetaan evästeen tiedot. Jos ne löytyvät selainkoneesta eivätkä ne ole ajallisesti vanhentuneita, voidaan jatkaa palvelimen käyttämistä.
 
@@ -111,5 +118,8 @@ app.get('/logout', (req, res) => {
 Esimerkissä aloitussivun `/` `index.handlebars`-lomake lähettää käyttäjätunnuksen ja salasanan `/welcome`-osoitteeseen. Niiden perusteella luodaan istuntotiedot, joissa on käyttäjätunnus, nimi sekä tieto käyttöoikeudesta. Esimerkistä on jätetty pois varsinainen käyttöoikeuksien tarkistus tietokannasta. Sivun latauspyynnön mukana tulee istunto-objekti, joka sisältää käyttäjän koneeseen tallennettavan evästeen tiedot. Istuntotietoihin lisätään tässä vaiheessa käyttäjätunnus ja muut tarvittavat tiedot, joiden perusteella päätetään saako käyttäjä avata jonkin tietyn sivun.  
 
 `/cookieTest`-osoitteessa luetaan istuntotietoja ja näytetään ne sekä konsolilla. Käyttäjän nimi ja istunnon vanhenemishetki näytetään myös`cookieTest.handlebars`-sivulla. `/logout`-sivulla tuhotaan tehty istuntotunniste. 
+
+<img alt="image" src="https://github.com/user-attachments/assets/8d665691-a596-4f82-833c-20bdb2548ebe" />
+
 
 Sovellus vaatii varautumisen siihen, että yritetään tulla järjestelmään ilman kirjautumista joko tahallisesti tai siten, että sivun URL-osoite on tallentunut selaimen sivuhistoriaan. Jos istuntotiedot ovat puutteelliset, käyttäjä ohjataan takaisin aloitussivulle komennolla `res.redirect('/');`. Siellä annettujen oikeiden kirjautumistietojen jälkeen `/wecome`-reitin koodi luo tarvittavat käyttäjätiedot ja liittää ne istunnon tietoihin.
