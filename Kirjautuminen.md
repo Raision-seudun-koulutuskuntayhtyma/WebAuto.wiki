@@ -15,7 +15,7 @@ Sovelluksen aloitussivulla pyydetään käyttäjältä käyttäjätunnusena Rase
     </div>
 </div>
 ```
-Kun oletuslomakerakenne luodaan Visual Studio Codessa, `form`-elementin `method` attrbuuttia ei määritellä, jolloin oletustoiminto on `GET`, jonka seurauksena käyttäjätunnus ja salasan näkyvät URL-osoitteessa. `POST-metodi sijoittaa lomakkeen kenttien arvot sivun `body`-elementtiin, kun lähetyspainiketta painetaan. Silloin, kun tiedot ovat sivun `body`-elementissä, reititys tehdään `POST`-metodilla ja data luetaan `body`-elementistä:
+Kun oletuslomakerakenne luodaan Visual Studio Codessa, `form`-elementin `method` attrbuuttia ei määritellä, jolloin oletustoiminto on `GET`, jonka seurauksena käyttäjätunnus ja salasana näkyvät URL-osoitteessa. `POST`-metodi sijoittaa lomakkeen kenttien arvot sivun `body`-elementtiin, kun lähetyspainiketta painetaan. Silloin, kun tiedot ovat sivun `body`-elementissä, reititys tehdään `POST`-metodilla ja data luetaan `body`-elementistä:
 
 ```javascript
 app.post('/welcome', (req, res) => {
