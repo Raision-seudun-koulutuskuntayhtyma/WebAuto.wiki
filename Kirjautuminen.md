@@ -110,6 +110,6 @@ app.get('/logout', (req, res) => {
 ```
 Esimerkissä aloitussivun `/` `index.handlebars`-lomake lähettää käyttäjätunnuksen ja salasanan `/welcome`-osoitteeseen. Niiden perusteella luodaan istuntotiedot, joissa on käyttäjätunnus, nimi sekä tieto käyttöoikeudesta. Esimerkistä on jätetty pois varsinainen käyttöoikeuksien tarkistus tietokannasta. Sivun latauspyynnön mukana tulee istunto-objekti, joka sisältää käyttäjän koneeseen tallennettavan evästeen tiedot. Istuntotietoihin lisätään tässä vaiheessa käyttäjätunnus ja muut tarvittavat tiedot, joiden perusteella päätetään saako käyttäjä avata jonkin tietyn sivun.  
 
-`/cookieTest`-osoitteessa luetaan istuntotietoja ja näytetään niitä sekä konsolilla, että käyttäjän nimi ja istunnon vanhenemishetki `cookieTest.handlebars`-sivulla. `/logout`-sivulla tuhotaan tehty istuntotunniste. 
+`/cookieTest`-osoitteessa luetaan istuntotietoja ja näytetään ne sekä konsolilla. Käyttäjän nimi ja istunnon vanhenemishetki näytetään myös`cookieTest.handlebars`-sivulla. `/logout`-sivulla tuhotaan tehty istuntotunniste. 
 
-Sovellus vaatii varautumisen siihen, että yritetään tulla ilman kirjautumista. Jos istuntotiedot ovat puutteelliset, käyttäjä ohjataan takaisin aloitussivulle komennolla `res.redirect('/');`.
+Sovellus vaatii varautumisen siihen, että yritetään tulla järjestelmään ilman kirjautumista joko tahallisesti tai siten, että sivun URL-osoite on tallentunut selaimen sivuhistoriaan. Jos istuntotiedot ovat puutteelliset, käyttäjä ohjataan takaisin aloitussivulle komennolla `res.redirect('/');`. Siellä annettujen oikeiden kirjautumistietojen jälkeen `/wecome`-reitin koodi luo tarvittavat käyttäjätiedot ja liittää ne istunnon tietoihin.
