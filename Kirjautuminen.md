@@ -117,7 +117,7 @@ app.get('/logout', (req, res) => {
 ```
 Esimerkissä aloitussivun `/` `index.handlebars`-lomake lähettää käyttäjätunnuksen ja salasanan `/welcome`-osoitteeseen. Niiden perusteella luodaan istuntotiedot, joissa on käyttäjätunnus, nimi sekä tieto käyttöoikeudesta. Esimerkistä on jätetty pois varsinainen käyttöoikeuksien tarkistus tietokannasta. Sivun latauspyynnön mukana tulee istunto-objekti, joka sisältää käyttäjän koneeseen tallennettavan evästeen tiedot. Istuntotietoihin lisätään tässä vaiheessa käyttäjätunnus ja muut tarvittavat tiedot, joiden perusteella päätetään saako käyttäjä avata jonkin tietyn sivun.  
 
-`/cookieTest`-osoitteessa luetaan istuntotietoja ja näytetään ne sekä konsolilla. Käyttäjän nimi ja istunnon vanhenemishetki näytetään myös`cookieTest.handlebars`-sivulla. `/logout`-sivulla tuhotaan tehty istuntotunniste. 
+`/cookieTest`-osoitteessa luetaan istuntotietoja ja näytetään ne konsolilla. Käyttäjän nimi ja istunnon vanhenemishetki näytetään myös`cookieTest.handlebars`-sivulla. `/logout`-sivulla tuhotaan tehty istuntotunniste. 
 
 <img alt="image" src="https://github.com/user-attachments/assets/8d665691-a596-4f82-833c-20bdb2548ebe" />
 
