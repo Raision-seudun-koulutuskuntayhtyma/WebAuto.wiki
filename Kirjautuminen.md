@@ -1,5 +1,5 @@
 # Kirjautumistietojen lähettäminen
-Sovelluksen aloitussivulla pyydetään käyttäjältä käyttäjätunnusena Rasekon myöntämä sähkpostiosoite ja salasana, joka määritellään työpöytäsovelluksesta käyttöoikeuden myöntämisen yhteydessä. Aloitus-sivulle luodaan lomake, jonka avulla tiedot lähtetetään palvelimelle. Sovelluskehitysvaiheessa kirjautumistiedot lähetetään salaamattomina `http`-protokollan avulla. Tuotannossa käytetään `https`-protokollaa, joka salaa liikenteen. Jotta käyttäjätunnukset ja salasanat eivät näkyisi lomakeen tietoja lähetettäessä, käytetään `POST`-metodia. Seuraavassa koodikatkelmassa on lomakkeen koodi `index.handlebars`-tiedostossa.
+Sovelluksen aloitussivulla pyydetään käyttäjältä käyttäjätunnusena Rasekon myöntämä sähkpostiosoite ja salasana, joka määritellään työpöytäsovelluksesta käyttöoikeuden myöntämisen yhteydessä. Aloitus-sivulle luodaan lomake, jonka avulla tiedot lähtetetään palvelimelle. Kirjautumistiedot käsitellään `/welcome`-sivulla. Sovelluskehitysvaiheessa kirjautumistiedot lähetetään salaamattomina `http`-protokollan avulla. Tuotannossa käytetään `https`-protokollaa, joka salaa liikenteen. Jotta käyttäjätunnukset ja salasanat eivät näkyisi lomakeen tietoja lähetettäessä, käytetään `POST`-metodia. Seuraavassa koodikatkelmassa on lomakkeen koodi `index.handlebars`-tiedostossa.
 
 ```handlebars
 {{!-- Home page for login --}}
@@ -37,3 +37,79 @@ Kirjautumistiedot käsitellään reitiyksessä ja tulos näytetään `welcome.ha
 ```
 # Käyttäjän pitäminen kirjautuneena
 HTTP- ja HTTPS-protokollaa käytettäessä ei muodosteta samanlaista istuntoa (session) kuin perinteisissä asiakas-palvelin sovelluksissa. Kun käyttäjä vaihtaa suorittaa jonkin operaation ja siirrytään uudelle sivulle, tunnistautumistiedot eivät ole enää käytettävissä, koska teknisesti on kyseessä uusi istunto. Eräs ratkaisu ongelmaan on tallentaa käyttäjän tiedot **evästeeseen** (cookie), joka tallentuu selainkoneeseen. Silloin, kun koneella on eväste käytössään käyttäjätunnuksen ja salasanan asemesta tarkistetaan evästeen tiedot. Jos ne löytyvät selainkoneesta eivätkä ne ole ajallisesti vanhentuneita, voidaan jatkaa palvelimen käyttämistä.
+
+Seuraavassa esimerrkissä otetaan käyttöön istuntojen hallinta:
+
+```javascript
+// WEB APPLICATION FOR SERVING RASEKO'S VEHICLE LENDING DATABASE
+// =============================================================
+
+// LIBRARIES
+// ---------
+
+// External libraries
+// ------------------
+
+// Express Web Server
+const express = require('express');
+
+// Handlebars templating engine for Express
+const {engine} = require('express-handlebars');
+
+// Session handler to store login information 
+const session = require('express-session');
+
+...
+
+// Setup session handler
+app.use(session({
+  secret: 'hippopotamus', // Cookie signing passphrase
+  resave: false, // No saving for unmodified sessions
+  saveUninitialized: false, // No saving for unmodified new sessions
+  cookie: {
+    maxAge: 600000 // Max lifetime for the cookie in ms, 10 minutes
+  }
+
+}));
+```
+Sovellukseen määritellään reitit kirjatumista (authentication) ja käyttöaikeuksien myöntämistä (authorization) varten. 
+
+```javascript
+// Route to home page containing login form
+app.get('/', (req, res) => {
+    res.render('index')
+});
+
+app.post('/welcome', (req, res) => {
+    console.log('Welcome-sivulle lähetetty dataa POST-metodilla');
+    console.log('Body-osa', req.body );
+    // Set session data
+    req.session.user =
+        { id: 1, username: req.body.user, authorized: true };
+    res.render('welcome',{user: req.body.user});
+});
+
+app.get('/cookieTest', (req, res) => {
+    console.log('Istuntotiedot cookieTest-sivu:', req.session)
+    res.render('cookieTest', {sessionUser: req.session.user.username,
+        sessionEnds: req.session.cookie._expires
+    })
+});
+
+app.get('/logout', (req, res) => {
+    req.session.destroy((err) => {
+        if(err) {
+            res.render('logoutError');
+        }
+        else {
+            res.render('logout');
+        }
+    })
+})
+
+```
+Esimerkissä aloitussivun `/` `index.handlebars`-lomake lähettää käyttäjätunnuksen ja salasanan `/welcome`-osoitteeseen. Niiden perusteella luodaan istuntotiedot, joissa on käyttäjätunnus, nimi sekä tieto käyttöoikeudesta. Esimerkistä on jätetty pois varsinainen käyttöoikeuksien tarkistus tietokannasta. Sivun latauspyynnön mukana tulee istunto-objekti, joka sisältää käyttäjän koneeseen tallennettavan evästeen tiedot. Istuntotietoihin lisätään tässä vaiheessa käyttäjätunnus ja muut tarvittavat tiedot, joiden perusteella päätetään saako käyttäjä avata jonkin tietyn sivun.  
+
+`/cookieTest`-osoitteessa luetaan istuntotietoja ja näytetään niitä sekä konsolilla, että käyttäjän nimi ja istunnon vanhenemishetki `cookieTest.handlebars`-sivulla. `/logout`-sivulla tuhotaan tehty istuntotunniste. 
+
+Sovellus vaatii varautumisen siihen, että yritetään tulla ilman kirjautumista. Jos istuntotiedot ovat puutteelliset, käyttäjä ohjataan takaisin aloitussivulle komennolla `res.redirect('/');`.
