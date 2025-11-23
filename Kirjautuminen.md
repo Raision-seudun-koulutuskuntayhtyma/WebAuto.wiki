@@ -24,3 +24,14 @@ app.post('/welcome', (req, res) => {
     res.render('welcome',{user: req.body.user})
 })
 ```
+Kirjautumistiedot käsitellään reitiyksessä ja tulos näytetään `welcome.handlebars`-sivulla:
+
+```handlebars
+{{!-- Page for showing authentiction data --}}
+<body>
+    <div class="container">
+        <h1>Tervetuloa RASEKO:n ajoneuvojärjestelmään</h1>
+        <h2>{{user}}</h2>
+    </div>
+</body>
+```
