@@ -111,6 +111,31 @@ GRANT SELECT, REFERENCES ON TABLE public.aktiivinen_ajo TO websovellus;
 
 ### Webajot-näkymä
 
+-- View: public.webajot
+
+-- DROP VIEW public.webajot;
+
+CREATE OR REPLACE VIEW public.webajot
+ AS
+ SELECT rekisterinumero,
+    tarkoitus,
+    (sukunimi::text || ' '::text) || etunimi::text AS nimi,
+    otto,
+    palautus
+   FROM ajopaivakirja
+  ORDER BY rekisterinumero, otto DESC;
+
+ALTER TABLE public.webajot
+    OWNER TO postgres;
+COMMENT ON VIEW public.webajot
+    IS 'Tiivistetty ajopäiväkirja web-sovellusta varten';
+
+GRANT ALL ON TABLE public.webajot TO postgres;
+GRANT SELECT ON TABLE public.webajot TO websovellus;
+
+```
+### Webkuljettajat-näkymä
+
 ```sql
 -- View: public.webkuljettajat
 
@@ -128,30 +153,9 @@ ALTER TABLE public.webkuljettajat
 GRANT ALL ON TABLE public.webkuljettajat TO postgres;
 GRANT SELECT ON TABLE public.webkuljettajat TO websovellus;
 
-
-```
-## Webkuljettajat-näkymä
-
-```sql
--- View: public.webkuljettajat
-
--- DROP VIEW public.webkuljettajat;
-
-CREATE OR REPLACE VIEW public.webkuljettajat
- AS
- SELECT DISTINCT nimi
-   FROM webajot
-  ORDER BY nimi;
-
-ALTER TABLE public.webkuljettajat
-    OWNER TO postgres;
-
-GRANT ALL ON TABLE public.webkuljettajat TO postgres;
-GRANT SELECT ON TABLE public.webkuljettajat TO websovellus;
-
 ```
 
-## Webrekisterit-näkymä
+### Webrekisterit-näkymä
 ```sql
 -- View: public.webrekisterit
 
@@ -170,7 +174,7 @@ GRANT ALL ON TABLE public.webrekisterit TO postgres;
 GRANT SELECT ON TABLE public.webrekisterit TO websovellus;
 
 ```
-## Webtarkoitukset-näkymä
+### Webtarkoitukset-näkymä
 
 ```sql
 -- View: public.webtarkoitukset
