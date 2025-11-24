@@ -1,3 +1,8 @@
+# Kirjautuminen ja käyttöoikeuksien tarkistaminen
+Sovelluksen kotisivulla `/` syötetään käyttäjätunnus ja salasana. Niiden oikeellisuus tarkistetaan `/welcome`-sivulla. Jos lähetetyt tiedot löytyvät `webuser`-taulusta, luodaan istuntomuuttujat. Jos ei löydy renderöidään virhesivu.
+
+![Vuokaavio kirjautumisesta](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/Kirjautumiskaavio.png)
+
 # Kirjautumistietojen lähettäminen
 Sovelluksen aloitussivulla pyydetään käyttäjältä käyttäjätunnuksena Rasekon myöntämä sähkpostiosoite ja salasana, joka määritellään työpöytäsovelluksesta käyttöoikeuden myöntämisen yhteydessä. Aloitus-sivulle luodaan lomake, jonka avulla tiedot lähtetetään palvelimelle. Kirjautumistiedot käsitellään `/welcome`-sivulla. Sovelluskehitysvaiheessa kirjautumistiedot lähetetään salaamattomina `http`-protokollan avulla. Tuotannossa käytetään `https`-protokollaa, joka salaa liikenteen. Jotta käyttäjätunnukset ja salasanat eivät näkyisi lomakeen tietoja lähetettäessä, käytetään `POST`-metodia. Seuraavassa koodikatkelmassa on lomakkeen koodi `index.handlebars`-tiedostossa.
 
