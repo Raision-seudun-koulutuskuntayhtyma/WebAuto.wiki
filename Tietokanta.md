@@ -108,6 +108,9 @@ GRANT SELECT, REFERENCES ON TABLE public.aktiivinen_ajo TO websovellus;
 ```
 
 ## Näkymät ajopäiväkirjan suodattamiseen
+Ajopäiväkirjojen tietoja suodatetaan `filterDiary.handlebars`-sivun avulla. Lomakkeen luetteloruutujen arvot haetaan näkymistä.
+
+![Suodatuslomake](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/Suodatusvalinnat.png)
 
 ### Webajot-näkymä
 
