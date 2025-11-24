@@ -1,5 +1,5 @@
 # Kirjautuminen ja käyttöoikeuksien tarkistaminen
-Sovelluksen kotisivulla `/` syötetään käyttäjätunnus ja salasana. Niiden oikeellisuus tarkistetaan `/welcome`-sivulla. Jos lähetetyt tiedot löytyvät `webuser`-taulusta, luodaan istuntomuuttujat. Jos ei löydy renderöidään virhesivu.
+Sovelluksen kotisivulla `/` syötetään käyttäjätunnus ja salasana. Niiden oikeellisuus tarkistetaan `/welcome`-sivulla. Jos lähetetyt tiedot löytyvät `webuser`-taulusta, luodaan istuntomuuttujat. Jos ei löydy, renderöidään virhesivu. Virheen syy kannattaa selvittää perusteellisesti: onko tunnus väärä vai salasana. Käyttäjälle on määritelty rooli: opettaja, opiskelija tai hallinto. Tämä tieto ratkaisee, pääseekö henkilö haluamalleen sivulle. Roolitieto tarkistetaan istunnon ominaisuuksista aina ennen sivun näyttämistä. Jos roolia ei ole, käyttäjä ohjataan kotisivulle täyttämään kirjautumislomaketta.
 
 ![Vuokaavio kirjautumisesta](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/Kirjautumiskaavio.png)
 
