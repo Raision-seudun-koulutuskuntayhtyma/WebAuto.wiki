@@ -107,3 +107,86 @@ GRANT SELECT, REFERENCES ON TABLE public.aktiivinen_ajo TO websovellus;
 
 ```
 
+## Näkymät ajopäiväkirjan suodattamiseen
+
+### Webajot-näkymä
+
+```sql
+-- View: public.webkuljettajat
+
+-- DROP VIEW public.webkuljettajat;
+
+CREATE OR REPLACE VIEW public.webkuljettajat
+ AS
+ SELECT DISTINCT nimi
+   FROM webajot
+  ORDER BY nimi;
+
+ALTER TABLE public.webkuljettajat
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.webkuljettajat TO postgres;
+GRANT SELECT ON TABLE public.webkuljettajat TO websovellus;
+
+
+```
+## Webkuljettajat-näkymä
+
+```sql
+-- View: public.webkuljettajat
+
+-- DROP VIEW public.webkuljettajat;
+
+CREATE OR REPLACE VIEW public.webkuljettajat
+ AS
+ SELECT DISTINCT nimi
+   FROM webajot
+  ORDER BY nimi;
+
+ALTER TABLE public.webkuljettajat
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.webkuljettajat TO postgres;
+GRANT SELECT ON TABLE public.webkuljettajat TO websovellus;
+
+```
+
+## Webrekisterit-näkymä
+```sql
+-- View: public.webrekisterit
+
+-- DROP VIEW public.webrekisterit;
+
+CREATE OR REPLACE VIEW public.webrekisterit
+ AS
+ SELECT DISTINCT rekisterinumero
+   FROM webajot
+  ORDER BY rekisterinumero;
+
+ALTER TABLE public.webrekisterit
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.webrekisterit TO postgres;
+GRANT SELECT ON TABLE public.webrekisterit TO websovellus;
+
+```
+## Webtarkoitukset-näkymä
+
+```sql
+-- View: public.webtarkoitukset
+
+-- DROP VIEW public.webtarkoitukset;
+
+CREATE OR REPLACE VIEW public.webtarkoitukset
+ AS
+ SELECT DISTINCT tarkoitus
+   FROM webajot
+  ORDER BY tarkoitus;
+
+ALTER TABLE public.webtarkoitukset
+    OWNER TO postgres;
+
+GRANT ALL ON TABLE public.webtarkoitukset TO postgres;
+GRANT SELECT ON TABLE public.webtarkoitukset TO websovellus;
+
+```
