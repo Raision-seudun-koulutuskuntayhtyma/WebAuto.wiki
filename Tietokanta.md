@@ -111,6 +111,7 @@ GRANT SELECT, REFERENCES ON TABLE public.aktiivinen_ajo TO websovellus;
 
 ### Webajot-näkymä
 
+```sql
 -- View: public.webajot
 
 -- DROP VIEW public.webajot;
