@@ -15,5 +15,6 @@ Moduulissa on määritelty tietokantayhteyden muodostus `connection`-olioon. Se 
 `runQueryWithValues` | Palauttaa tulosjoukon objektina annetun SQL-lauseen ja siihen liittyvien arvojen perusteella
 `getDiary` | Palauttaa `ajopaivakirja`-näkymän tiedot
 `getLocationByReg` | Palauttaa `ajopaivakirja`-näkymästä auton tiedot rekisterinumeron perusteella
+`convertToDateTimeObject` | Muuntaa aikaleiman web-käyttöön soveltuvaksi merkkijonoksi, esim 2025-12-01 10:30
 
 Moduulia varten on luotu omat testit tiedostoon `postgres-tools.test.js`. Testaus vaatii `pool`-olion lisäämisen moduulin julkaistaviin elementteihin.
