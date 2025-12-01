@@ -199,7 +199,7 @@ GRANT ALL ON TABLE public.webtarkoitukset TO postgres;
 GRANT SELECT ON TABLE public.webtarkoitukset TO websovellus;
 
 ```
-## Web_autojen_tila-näkymä
+### Web_autojen_tila-näkymä
 ```sql
 -- View: public.web_autojen_tila
 
