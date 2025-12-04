@@ -8,8 +8,11 @@ Ulkoiset kirjastot ladataan **Node Package Manager**-komennoilla **NPM**-reposit
 |---|---|---|
 Express | URL-reititys ja sivujen renderöinti | `npm install express`
 Express-Handlebars | Sivumalline dynaamisen datan esittämiseen | `npm install express-handlebars`
+Express-session | Evästeet istuntotietojen tallentamiseen | `npm install express-session`
+dotenv | Ympäristömuuttujien käsittely | `npm install dotenv`
 pg | PostgreSQL-tietokantojen käyttäminen | `npm install pg`
 pg-pool | Useiden samanaikaisten tietokantayhteyksien tuki | `npm install pg-pool`
+
 
 ## Omat kirjastot
 Tavoitteena on pitää pääohjelma `app.js` mahdollisimman lyhyenä ja helposti luettavana. Web-palvelimen perustoimintihin ja URL-reititykseen kuulumattomat tehtävät on määritelty erillisissä moduuleissa. Ne ilmenevät seuraavasta taulukosta:
