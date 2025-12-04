@@ -39,7 +39,7 @@ Projektin juurihakemistossa on pääohjelma `app.js` sekä itse tehdyt kirjastot
 Hakemistosta löytyvät alihakemistot sivujen staattisille elementeille, kuten **css**-tiedostoille, kuville, kuvakkeille ja selainpään javascript-koodille.
 
 ## Views
-Hakemistossa sijaitsevat **handlebars**-sivupohjat kullekin sivuston sivulle. Sivupohjissa on sivun `body`-osan elementit. `head`-elementin sisältö on määritelty tiedostossa `main.handlebars` ja se on tallennettu alihakemistoon `layouts`.
+Hakemistossa sijaitsevat **handlebars**-sivupohjat kullekin sivuston sivulle. Sivupohjissa on sivun `body`-osan elementit. `head`-elementin sisältö on määritelty tiedostossa `main.handlebars` ja se on tallennettu alihakemistoon `layouts`. Sivuilla toistuvat elementit on tallennettu `partials`-hakemistoon. 
 
 ```html
 <!DOCTYPE html>
@@ -58,5 +58,24 @@ Hakemistossa sijaitsevat **handlebars**-sivupohjat kullekin sivuston sivulle. Si
 
 > :bulb: Jos haluat kirjoittaa Handlebars-tiedostoon kommentteja, ne tehdään seuraavasti: `{{!-- This is a comment --}}`.
 
+Useammalla sivulla käytetty valikko `menu.handlebars` on tallennettu `view/partials`-hakemistoon. Yksittäisillä sivuilla valikko tuodaan näkyviin seuraavasti:
+
+```handlebars
+<body>
+    {{> menu}}
+
+    <div class="container">
+        <h1 class="align-center">Auton kaikki ajot</h1>
+        <p class="align-center">Seuraavasta taulukosta näkyy valitsemasi auton kaikki ajot</p>
+        <div class="alignment-box">
+            <table>
+                <tr>
+                    <th>Kuljettaja</th>
+                    <th>Tarkoitus</th>
+                    <th>Lähtö</th>
+                    <th>Paluu</th>
+                </tr>
+```
+Huomaa merkintätapa `{{> partials_tiedoston_nimi}}`.
 ## docs
 Hakemisto on tarkoitettu sovelluksen dokumenttien säilyttämiseen. Wiki-sivujen kuvat löytyvät alihakemistosta `pictures`.
