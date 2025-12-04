@@ -26,6 +26,9 @@ aktiivinen_ajo | näkymä | select, reference (rx) | web
 web_autojen_tila | näkymä | select, reference (rx) | web
 webaktiivinen_ajo | näkymä | select, reference (rx) | web
 webajopaivakirja | näkymä | select, reference (rx) | web
+webkuljettajat | näkymä | select, reference (rx) | web
+webrekisterit | näkymä | select, reference (rx) | web
+webtarkoitukset | näkymä | select, reference (rx) | web
 
 Muihin tietokantobjekteihin `websovellus`-roolilla ei ole oikeuksia.
 
