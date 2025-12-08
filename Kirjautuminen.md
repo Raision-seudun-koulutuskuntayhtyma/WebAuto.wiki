@@ -94,6 +94,7 @@ app.get('/', (req, res) => {
     res.render('index')
 });
 
+// Route to page where credentials are checked and session information added
 app.post('/welcome', (req, res) => {
     console.log('Welcome-sivulle lähetetty dataa POST-metodilla');
     console.log('Body-osa', req.body );
@@ -103,6 +104,7 @@ app.post('/welcome', (req, res) => {
     res.render('welcome',{user: req.body.user});
 });
 
+// Show expiration data
 app.get('/cookieTest', (req, res) => {
     console.log('Istuntotiedot cookieTest-sivu:', req.session)
     res.render('cookieTest', {sessionUser: req.session.user.username,
@@ -110,6 +112,7 @@ app.get('/cookieTest', (req, res) => {
     })
 });
 
+// Route to logout page
 app.get('/logout', (req, res) => {
     req.session.destroy((err) => {
         if(err) {
