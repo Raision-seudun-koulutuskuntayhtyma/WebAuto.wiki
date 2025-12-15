@@ -1,0 +1,1 @@
+Rasekon hankkiman palvelun rajapintakuvaukset löytyvät [paikannus sovelluksen dokumentaatiosta](https://app.paikannin.com/public/docs/).
