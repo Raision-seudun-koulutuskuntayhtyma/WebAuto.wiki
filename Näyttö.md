@@ -48,4 +48,4 @@ Järjestelmästä laaditaan tietosisältöjä ja teknistä suojausta koskevat se
 Järjestelmälle laaditaan tietosuojaseloste.
 
 # Ohjelmoijien näyttö
-Ohjelmistokehittäjät luvat soveluksesta Docker-kontin.
+Ohjelmistokehittäjät luvat soveluksesta Docker-kontin, jolla osoitetaan ohjelmiston toimitukseen liittyvää osaamista. Tietokantojen ja rajapintojen osaamisen näyttämiseksi sovelluksen luodaan sovellukseen **WebAuto**-sovelluksen karttasivut ja niihin liittyvä paikkatietojen tallennus PostgreSQL-palvelimen tietokantaan.
