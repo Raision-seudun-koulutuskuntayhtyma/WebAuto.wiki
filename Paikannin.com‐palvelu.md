@@ -1,5 +1,5 @@
 # Ajoneuvojen paikannustiedot
-Ajoneuvojen paikannustiedot saadaan `app.paikannin.com`-osoitteesta API-kutsujen avulla. Seuraavassa esimerkissä haetaan Rasekon kaikkien ajoneuvojen nykyinen sijainti URL-osoitteesta `https://app.paikannin.com/public/api/devices/location/allpublic`. Kyselyn otsakkeisiin lisätään `API_KEY`-otsake, jonka arvoksi annetaan yrityksen toimittaman avaimen arvo. 
+Ajoneuvojen paikannustiedot saadaan `app.paikannin.com`-osoitteesta API-kutsujen avulla. Seuraavassa esimerkissä haetaan Rasekon kaikkien ajoneuvojen nykyinen sijainti URL-osoitteesta `https://app.paikannin.com/public/api/devices/location/allpublic`. Kyselyn otsakkeisiin lisätään `API_KEY`-otsake, jonka arvoksi annetaan yrityksen toimittaman avaimen arvo. **Avain on tallennettu Vainion Dropboxiin**. Se löytyy myös Vainion sähköpostista ja lokan opettajankoneelta: `"C:\Users\MikaVainio.STARASOFT\Documents\Paikannin.comn API-avain.txt"`. Lopullisessa sovelluksessa se tallennetaan `.env`-tiedostoon ja estetään `.env`:n päivittäminen repositorioon.
 
 ![Api-kyselyn testaaminen](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/APIKEY.png)
 
