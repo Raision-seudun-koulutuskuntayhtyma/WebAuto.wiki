@@ -112,6 +112,7 @@ API-kysely palauttaa seuraavan tulosjoukon:
 Järjestelmässä käytetään API-kutsuja. Selainkäyttäjä saa omalta sovelluspalvelimelta dataa rajapinnan (Application Interface, API) kautta. Oma palvelin puolestaan hakee ajoneuvojen sijaintitiedot **paikannin.com**-palvelun rajapinnan kautta. Sen käyttämiseen tarvitaan erillinen avain (API-key), joka on vain oman palvelimen käytössä. Sitä ei milloinkaan paljasteta selainsovelluksell. Toimintaperiaate ilmenee seuraavasta kaaviosta:
 
 ![API-kutsujen käyttäminen](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/apicall.png)
+
 Autolainaus-sovelluksen palvelimella on omat URL-osoitteet API-kutujen tekemistä varten. Käyttäjän selain hakee auton paikkatiedon `.handlebars`-tiedostoon upotetun skriptin perusteella oman palvelimen kautta. Auton paikantamiseen ja kartan piirtämiseen tarvittava koodi on seuraava:
 
 ```handlebars
