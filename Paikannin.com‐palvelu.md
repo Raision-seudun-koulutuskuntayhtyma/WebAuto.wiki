@@ -154,5 +154,30 @@ Autolainaus-sovelluksen palvelimella on omat URL-osoitteet API-kutujen tekemist�
                 loadJsonData();
             </script>
 ```
+Palvelinsovelluksen `app.js`-tiedostossa on URL-reititys, joka palauttaa tarvittavat tiedot. Seuraavassa esimerkissä annetaan esimerkkinä kiinteät paikkatiedot:
+
+```javascript
+app.get('/api/vehiclePositionData', (req, res) =>{
+
+    register = req.query.register
+    console.log(register)
+
+    // Example data as JavaScipt object from external source
+    let data = {lat: 60.4786,
+                lon: 22.1636,
+                register: register
+    }
+
+    // Convert data to JSON
+    let jsonData = JSON.stringify(data)
+    
+    // Send JSON-data as response
+    res.json(jsonData)
+})
+
+```
+
+Silloin kun palvelin hakee dynaamisesti tiedot toiselta palvelimelta, URL-reititys käyttää `fetch`-funktiota lukeakseen tietot paikannin.com:n API-kutsujen avulla. Ne on suojattu API-avaimelle, joka on lisättävä API-kutsun otsaketietoihin (HTTP header).
+
 
 # Paikannin-palvelun käyttäminen Requests-kirjaston avulla
