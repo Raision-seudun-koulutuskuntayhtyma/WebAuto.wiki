@@ -109,7 +109,7 @@ API-kysely palauttaa seuraavan tulosjoukon:
 
 # Paikannin-palvelun käyttäminen Fetch-kirjaston avulla
 
-Järjestelmässä käytetään API-kutsuja. Selainkäyttäjä saa omalta sovelluspalvelimelta dataa rajapinnan (Application Interface, API) kautta. Oma palvelin puolestaan hakee ajoneuvojen sijaintitiedot **paikannin.com**-palvelun rajapinnan kautta. Sen käyttämiseen tarvitaan erillinen avain (API-key), joka on vain oman palvelimen käytössä. Sitä ei milloinkaan paljasteta selainsovelluksell. Toimintaperiaate ilmenee seuraavasta kaaviosta:
+Järjestelmässä käytetään API-kutsuja. Selainkäyttäjä saa omalta sovelluspalvelimelta dataa rajapinnan (Application Interface, API) kautta. Oma palvelin puolestaan hakee ajoneuvojen sijaintitiedot **paikannin.com**-palvelun rajapinnan kautta. Sen käyttämiseen tarvitaan erillinen avain (API-key), joka on vain oman palvelimen käytössä. Sitä ei milloinkaan paljasteta selainsovellukselle. Toimintaperiaate ilmenee seuraavasta kaaviosta:
 
 ![API-kutsujen käyttäminen](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/apicall.png)
 
@@ -181,7 +181,7 @@ app.get('/api/vehiclePositionData', (req, res) =>{
 
 ```
 
-Silloin kun palvelin hakee dynaamisesti tiedot toiselta palvelimelta, URL-reititys käyttää `fetch`-funktiota lukeakseen tietot paikannin.com:n API-kutsujen avulla. Ne on suojattu API-avaimelle, joka on lisättävä API-kutsun otsaketietoihin (HTTP header).
+Silloin, kun palvelin hakee dynaamisesti tiedot toiselta palvelimelta, URL-reititys käyttää `fetch`-funktiota lukeakseen tietot paikannin.com:n API-kutsujen avulla. Ne on suojattu API-avaimella, joka on lisättävä API-kutsun otsaketietoihin (HTTP header). Seuraavassa esimerkissä on kuvattu, miten otsaketietoihin lisätään API-avain.
 
 ```javascript
 // Vaadittu URL
