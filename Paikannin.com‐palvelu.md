@@ -181,3 +181,23 @@ Silloin kun palvelin hakee dynaamisesti tiedot toiselta palvelimelta, URL-reitit
 
 
 # Paikannin-palvelun käyttäminen Requests-kirjaston avulla
+
+**Requests** on kirjasto, jonka avulla Python-sovellus pystyy hakemaa dataa Web-palveluista. Seuraavassa koodikatkelmassa on esimerkki kirjaston käyttämisestä. Kirjasto asennetaan komennolla `pip install requests`.
+
+```python
+import requests
+
+# Vaadittu URL
+url = "https://api.example.com/data"
+
+# Headerin käyttö 
+headers = {
+    "Authorization": "Bearer YOUR_API_KEY"
+}
+
+# Tallenetaan GET metodin data response muuttujaan
+response = requests.get(url, headers=headers)
+
+# Tulostetaan response JSON muodossa.
+print(response.json())
+```
