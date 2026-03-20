@@ -311,11 +311,10 @@ CREATE TABLE IF NOT EXISTS public.webuser
 (
     email character varying(200) NOT NULL,
     password character varying(64) NOT NULL,
-    user_role character varying(30) NOT NULL DEFAULT 'opiskelija'::character varying,
+    user_role character varying(30) NOT NULL DEFAULT 'opiskelija',
     CONSTRAINT webusers_pkey PRIMARY KEY (email)
 )
 
-TABLESPACE pg_default;
 
 ALTER TABLE IF EXISTS public.webuser
     OWNER to postgres;
