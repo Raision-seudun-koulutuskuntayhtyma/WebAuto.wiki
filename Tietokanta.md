@@ -326,4 +326,4 @@ GRANT ALL ON TABLE public.webuser TO postgres;
 GRANT SELECT, REFERENCES ON TABLE public.webuser TO websovellus;
 
 ```
-> ⚠️ Taulujen tekstikenttien tietotyyppinä on character varying. Kentästä luetaan sovellukseen vain ne merkit, mitä on käytetty. Jos tietotyypiksi valitaan character, myös sovellukseen tulevat myös täytemerkit (padding). Esim. rooli opiskelija on `opiskelija            `. Siitä on poistettava lopussa olevat tyhjät, jotta voidaan tehdä vertailu tyyliin `if userRole == 'opiskelija'`
+> ⚠️ Taulujen tekstikenttien tietotyyppinä on character varying. Kentästä luetaan sovellukseen vain ne merkit, mitä on käytetty. Jos tietotyypiksi valitaan character, myös sovellukseen tulevat myös täytemerkit (padding). Esim. rooli opiskelija on `opiskelija            `. Siitä on poistettava lopussa olevat tyhjät, jotta voidaan tehdä vertailu tyyliin `if user_role == 'opiskelija'`
