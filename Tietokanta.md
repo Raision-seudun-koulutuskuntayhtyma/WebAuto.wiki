@@ -29,6 +29,7 @@ webajopaivakirja | näkymä | select, reference (rx) | web
 webkuljettajat | näkymä | select, reference (rx) | web
 webrekisterit | näkymä | select, reference (rx) | web
 webtarkoitukset | näkymä | select, reference (rx) | web
+webuser | taulu | select, reference (rx) | web
 
 Muihin tietokantobjekteihin `websovellus`-roolilla ei ole oikeuksia.
 
@@ -296,4 +297,33 @@ ALTER TABLE public.webajopaivakirja
 
 GRANT ALL ON TABLE public.webajopaivakirja TO postgres;
 GRANT SELECT, REFERENCES ON TABLE public.webajopaivakirja TO websovellus;
+```
+
+### webuser-taulu
+Taulussa on käyttäjätunnuksena toimiva sähköpostiosoite, salasana sekä käyttäjärooli: opiskelija, opettaja tai hallinto.
+
+```sql
+-- Table: public.webuser
+
+-- DROP TABLE IF EXISTS public.webuser;
+
+CREATE TABLE IF NOT EXISTS public.webuser
+(
+    email character varying(200) NOT NULL,
+    password character varying(64) NOT NULL,
+    user_role character varying(30) NOT NULL DEFAULT 'opiskelija'::character varying,
+    CONSTRAINT webusers_pkey PRIMARY KEY (email)
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.webuser
+    OWNER to postgres;
+
+REVOKE ALL ON TABLE public.webuser FROM websovellus;
+
+GRANT ALL ON TABLE public.webuser TO postgres;
+
+GRANT SELECT, REFERENCES ON TABLE public.webuser TO websovellus;
+
 ```
