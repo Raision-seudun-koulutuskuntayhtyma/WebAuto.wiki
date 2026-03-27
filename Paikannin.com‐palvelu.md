@@ -1,6 +1,8 @@
 # Ajoneuvojen paikannustiedot
 Ajoneuvojen paikannustiedot saadaan `app.paikannin.com`-osoitteesta API-kutsujen avulla. Seuraavassa esimerkissä haetaan Rasekon kaikkien ajoneuvojen nykyinen sijainti URL-osoitteesta `https://app.paikannin.com/public/api/devices/location/allpublic`. Kyselyn otsakkeisiin lisätään `API_KEY`-otsake, jonka arvoksi annetaan yrityksen toimittaman avaimen arvo. **Avain on tallennettu Vainion Dropboxiin**. Se löytyy myös Vainion sähköpostista ja lokan opettajankoneelta: `"C:\Users\MikaVainio.STARASOFT\Documents\Paikannin.comn API-avain.txt"`. Lopullisessa sovelluksessa se tallennetaan `.env`-tiedostoon ja estetään `.env`:n päivittäminen repositorioon.
 
+Seuraavassa kuvassa on tehty kysely, joka palauttaa kaikkien ajoneuvojen sijainnin. Kyselyn tekemiseen on käyttetty Visual Studio Coden **Thunder Client**-laajennusta. Sen huonona puolena on se, ettei kyselyitä voi tallentaa ilmaisversiolla.
+
 ![Api-kyselyn testaaminen](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/APIKEY.png)
 
 API-kysely palauttaa seuraavan tulosjoukon:
@@ -227,6 +229,12 @@ response = requests.get(url, headers=headers)
 print(response.json())
 ```
 
-Visual Studio Codessa on useita eri vaihtoehtoja HTTP-pyyntöjen lähettämiseen ja vastausten tarkasteluun. Seuraavassa kuvassa on EchoAPI-laajennuksen avulla tehty kysely ajoneuvon sijainnista:
+Visual Studio Codessa on useita eri vaihtoehtoja HTTP-pyyntöjen lähettämiseen ja vastausten tarkasteluun. Seuraavassa kuvassa on **EchoAPI**-laajennuksen avulla tehty kysely ajoneuvon sijainnista:
 
 ![Kysely paikannin.com apin avulla](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/EchoApi.png)
+
+## Ajoneuvon ajopäiväkirjatietojen hakeminen
+
+Ajopäiväkirjaan tarvittavat tiedot saadaan kyselyllä: `get https://app.paikannin.com/public/api/devices/routes/nopoints/{deviceId}/{startTime}/{endTime}`.
+
+![Ajoon liittyvät osoitteet](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/AutonReittiAjoPK.png)
