@@ -211,7 +211,7 @@ fetch("https://api.example.com/data", {
 
 **Requests** on kirjasto, jonka avulla Python-sovellus pystyy hakemaa dataa Web-palveluista. Seuraavassa koodikatkelmassa on esimerkki kirjaston käyttämisestä. Kirjasto asennetaan komennolla `pip install requests`.
 
-> ⚠️  Tamsissa oleva alkuperäinen requests-kirjaston ohje on vanhentunut, eikä toimi kuvatulla tavalla. Lisäksi paikannin.com:n ohjeessa on ylimääräiset aaltosulkeet syntaksissa. Ajatus on ilmeisesti ollut, että niillä kuvataan muuttuvia parametreja.
+> ⚠️  Teamsissa oleva alkuperäinen requests-kirjaston ohje on vanhentunut, eikä toimi kuvatulla tavalla. Lisäksi paikannin.com:n ohjeessa on ylimääräiset aaltosulkeet syntaksissa. Ajatus on ilmeisesti ollut, että niillä kuvataan muuttuvia parametreja.
 
 ```python
 from lendingModules import dbOperations
