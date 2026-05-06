@@ -335,4 +335,6 @@ Visual Studio Codessa on useita eri vaihtoehtoja HTTP-pyyntöjen lähettämiseen
 
 Ajopäiväkirjaan tarvittavat tiedot saadaan kyselyllä: `get https://app.paikannin.com/public/api/devices/routes/nopoints/{deviceId}/{startTime}/{endTime}`.
 
+> ⚠️ Huomaa syntaksissa olevat aaltosulkeet eivät kuulu url:n merkkijonoon, vaan niillä viitataa parametreihin, jotka saadaan jostamin muuttujasta!
+
 ![Ajoon liittyvät osoitteet](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/AutonReittiAjoPK.png)
