@@ -303,10 +303,30 @@ def saveReturnData():
 
 saveReturnData()
 
-       
-
 ```
+Toinen vaihtoehto on käyttää `HTTP`-kirjastoa, jolloin itse hakukomento näyttäisi seuraavalta:
 
+```python
+import http.client
+
+conn = http.client.HTTPSConnection("app.paikannin.com")
+
+payload = ""
+
+headers = {
+    'Accept': "*/*",
+    'Accept-Encoding': "gzip, deflate, br",
+    'Connection': "keep-alive",
+    'API_KEY': {headersApi}
+    }
+
+conn.request("GET", "/public/api/devices/routes/nopoints/104619/2026-03-22T08:00:00Z/2026-03-27T10:00:00Z", payload, headers)
+
+res = conn.getresponse()
+data = res.read()
+
+print(data.decode("utf-8"))
+```
 Visual Studio Codessa on useita eri vaihtoehtoja HTTP-pyyntöjen lähettämiseen ja vastausten tarkasteluun. Seuraavassa kuvassa on **EchoAPI**-laajennuksen avulla tehty kysely ajoneuvon sijainnista:
 
 ![Kysely paikannin.com apin avulla](https://github.com/Raision-seudun-koulutuskuntayhtyma/WebAuto/blob/dev-appframe/docs/pictures/EchoApi.png)
