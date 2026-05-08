@@ -291,7 +291,6 @@ def saveReturnData():
     headers = {
     "Accept": "*/*",
     "Accept-Encoding": "gzip, deflate, br",
-    "User-Agent": "EchoapiRuntime/1.1.0",
     "Connection": "keep-alive",
     "API_KEY": headersApi
     }
