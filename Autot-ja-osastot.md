@@ -1,3 +1,4 @@
+# Autojen omistajat
 
 |REK.|KOHDE|KP|Lisätieto/osasto|
 |---|---|---|---|
@@ -19,3 +20,16 @@ FPV-789 | Ford Transit Custom 340 Liikennevak. | 21240 | Sähköosasto
 NLH-933 | Volkswagen Carawelle Liikennevak. | 21235 | Talotekniikka
 ZOP-804 | Volvo, Kuorma-auto Autovak. | 21220 | Auto-osasto
 MRY-669 | Scania Kuorma-auto Autovak. | 21220 | Auto-osasto
+
+# Autojen paikannus-id:t
+
+```
+Rekisterinumero: FNK-129 id: 104619
+Rekisterinumero: FPB-343 id: 98457
+Rekisterinumero: FPV-789 id: 110844
+Rekisterinumero: MPG-286 id: 136638
+Rekisterinumero: OXZ-915 id: 59640
+Rekisterinumero: XOE-689 id: 70417
+Rekisterinumero: XUX-682 id: 98437
+
+```
